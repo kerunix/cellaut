@@ -145,7 +145,7 @@ const forwarded = useForwardProps(
   >
     <slot name="iconLeft">
       <div
-        v-if="icon && iconPlacement == 'left'"
+        v-if="icon && iconPlacement === 'left'"
         class="flex w-0 translate-x-[0%] pr-0 opacity-0 transition-all duration-200 group-hover:w-5 group-hover:translate-x-[0%] group-hover:pr-2 group-hover:opacity-100"
       >
         <Icon :name="icon" class="size-4" />
@@ -159,7 +159,7 @@ const forwarded = useForwardProps(
     </slot>
     <slot name="iconRight">
       <div
-        v-if="icon && iconPlacement == 'right'"
+        v-if="icon && iconPlacement === 'right'"
         class="flex w-0 translate-x-full pl-0 opacity-0 transition-all duration-200 group-hover:w-5 group-hover:translate-x-0 group-hover:pl-2 group-hover:opacity-100"
       >
         <Icon :name="icon" class="size-4" />

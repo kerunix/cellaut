@@ -10,18 +10,24 @@ interface State {
 type Automaton = State[]
 
 export function useCanvasRenderer(
-  boardHeight: number,
-  boardWidth: number,
-  canvasHeight: number,
-  canvasWidth: number,
-  currentBoard: Board,
-  currentAutomaton: Automaton,
+  boardSize: Ref<number>,
+  canvasSize: number,
+  currentBoard: Ref<Board>,
+  currentAutomaton: Ref<Automaton>,
 ) {
   const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
+  const cellSize = ref(canvasSize / boardSize.value)
+  const gridColor = ref('#FF5050')
+  const showGrid = ref(false)
 
   let ctx: CanvasRenderingContext2D | null = null
-  const cellWidth = canvasWidth / boardWidth
-  const cellHeight = canvasHeight / boardHeight
+
+  watch(currentBoard, () => {
+    cellSize.value = canvasSize / boardSize.value
+    render('watch current board')
+  })
+
+  watch([showGrid, gridColor], () => render('watch showGrid/gridColor'))
 
   function initialize() {
     if (!canvas.value) {
@@ -40,29 +46,34 @@ export function useCanvasRenderer(
       })
     }
 
-    ctx.canvas.height = canvasHeight
-    ctx.canvas.width = canvasWidth
+    ctx.canvas.height = canvasSize
+    ctx.canvas.width = canvasSize
   }
 
-  function render() {
+  function render(caller: string) {
     if (!ctx) {
       throw createError({
         message: 'Could not initialize context',
         statusCode: 500,
       })
     }
-    for (let row = 0; row < boardHeight; row++) {
-      for (let col = 0; col < boardWidth; col++) {
-        const rowData = currentBoard[row]
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+    for (let row = 0; row < boardSize.value; row++) {
+      for (let col = 0; col < boardSize.value; col++) {
+        const rowData = currentBoard.value[row]
         if (rowData !== undefined) {
           const cellData = rowData[col]
           if (cellData !== undefined) {
-            const x = col * cellWidth
-            const y = row * cellHeight
-            const color = currentAutomaton[cellData]?.color
+            const x = col * cellSize.value
+            const y = row * cellSize.value
+            const color = currentAutomaton.value[cellData]?.color
             if (color) {
               ctx.fillStyle = color
-              ctx.fillRect(x, y, cellWidth, cellHeight)
+              ctx.fillRect(x, y, cellSize.value, cellSize.value)
+              if (showGrid.value) {
+                ctx.strokeStyle = gridColor.value
+                ctx.strokeRect(x, y, cellSize.value, cellSize.value)
+              }
             }
           }
         }
@@ -79,10 +90,10 @@ export function useCanvasRenderer(
     }
 
     const { offsetX: x, offsetY: y } = event
-    const col = Math.floor(x / cellWidth)
-    const row = Math.floor(y / cellHeight)
+    const col = Math.floor(x / cellSize.value)
+    const row = Math.floor(y / cellSize.value)
 
-    const rowData = currentBoard[row]
+    const rowData = currentBoard.value[row]
     if (rowData) {
       rowData[col] = currentBrush
       render()
@@ -94,5 +105,7 @@ export function useCanvasRenderer(
     initialize,
     render,
     handleBoardClick,
+    gridColor,
+    showGrid,
   }
 }

@@ -78,7 +78,7 @@ const _BB: Automaton = [
   },
 ]
 
-const currentAutomaton = GoL
+const currentAutomaton = ref<Automaton>(GoL)
 
 const { currentBoard, renderNextBoard, cleanupBoard } = useBoardComputation(
   boardHeight,
@@ -124,6 +124,10 @@ function onCleanupBoard() {
 function onBoardClick(event: PointerEvent) {
   handleBoardClick(event, currentBrush.value)
 }
+
+function handleAutomatonSubmit(automaton: Automaton) {
+  currentAutomaton.value = automaton
+}
 </script>
 
 <template>
@@ -136,80 +140,90 @@ function onBoardClick(event: PointerEvent) {
         ref="canvas"
         @click="onBoardClick"
       />
-      <div class="w-full flex flex-col gap-3">
-        <UiButton
-          v-if="!isAutoPlaying"
-          variant="secondary"
-          @click="handleNextClick"
-        >
-          <Icon
-            class="size-4"
-            name="lucide:step-forward"
-          />
-          Next Generation
-        </UiButton>
-        <UiButton
-          v-if="!isAutoPlaying"
-          variant="secondary"
-          @click="handleAutoPlay"
-        >
-          <Icon
-            class="size-4"
-            name="lucide:play"
-          />
-          Autoplay
-        </UiButton>
-        <UiButton
-          v-if="isAutoPlaying"
-          variant="secondary"
-          @click="handlePause"
-        >
-          <Icon
-            class="size-4"
-            name="lucide:pause"
-          />
-          Pause
-        </UiButton>
-        <div class="flex flex-col gap-10 border-t grow">
-          <h2 class="mt-3 text-2xl text-foreground -mb-5">
-            Controls
-          </h2>
-          <fieldset>
-            <UiLabel as-child>
-              <legend>
-                Choose a brush
-              </legend>
-            </UiLabel>
-            <UiRadioGroup v-model="currentBrush" class="flex gap-3.5 items-center mt-2">
-              <div v-for="(state, index) in currentAutomaton" :key="state.name" class="flex items-center gap-2">
-                <UiRadioGroupItem :value="index" />
-                <UiLabel>{{ state.name }}</UiLabel>
+      <UiCard class="">
+        <UiCardHeader>
+          <UiCardTitle>Controls</UiCardTitle>
+          <UiCardDescription>Control you automaton's configuration</UiCardDescription>
+        </UiCardHeader>
+        <UiCardContent class="grow">
+          <div class="w-full flex flex-col gap-3">
+            <UiButton
+              v-if="!isAutoPlaying"
+              variant="outline"
+              @click="handleNextClick"
+            >
+              <Icon
+                class="size-4"
+                name="lucide:step-forward"
+              />
+              Next Generation
+            </UiButton>
+            <UiButton
+              v-if="!isAutoPlaying"
+              variant="outline"
+              @click="handleAutoPlay"
+            >
+              <Icon
+                class="size-4"
+                name="lucide:play"
+              />
+              Autoplay
+            </UiButton>
+            <UiButton
+              v-if="isAutoPlaying"
+              variant="outline"
+              @click="handlePause"
+            >
+              <Icon
+                class="size-4"
+                name="lucide:pause"
+              />
+              Pause
+            </UiButton>
+            <UiDivider class="py-2.5" />
+            <div class="flex flex-col gap-8 grow">
+              <fieldset>
+                <UiLabel as-child>
+                  <legend>
+                    Choose a state to paint cells
+                  </legend>
+                </UiLabel>
+                <UiRadioGroup v-model="currentBrush" class="flex gap-3.5 items-center mt-2">
+                  <div v-for="(state, index) in currentAutomaton" :key="state.name" class="flex items-center gap-2">
+                    <UiRadioGroupItem :value="index" />
+                    <UiLabel>{{ state.name }}</UiLabel>
+                  </div>
+                </UiRadioGroup>
+              </fieldset>
+              <div class="space-y-4">
+                <UiLabel>Simulation interval (in milliseconds)</UiLabel>
+                <UiSlider
+                  v-model="speedSlider"
+                  :min="50"
+                  :step="1"
+                  :max="2000"
+                  class="[&>:first-child>span]:opacity-70"
+                  aria-label="Slider with solid thumb"
+                />
               </div>
-            </UiRadioGroup>
-          </fieldset>
-          <div class="space-y-4">
-            <UiLabel>Simulation interval (in milliseconds)</UiLabel>
-            <UiSlider
-              v-model="speedSlider"
-              :min="50"
-              :step="1"
-              :max="2000"
-              class="**:[data-slot=slider-thumb]:bg-primary [&>:first-child>span]:opacity-70"
-              aria-label="Slider with solid thumb"
-            />
+            </div>
           </div>
-        </div>
-        <UiButton
-          variant="destructive"
-          @click="onCleanupBoard"
-        >
-          <Icon
-            class="size-4"
-            name="lucide:trash"
-          />
-          Reset board
-        </UiButton>
-      </div>
+        </UiCardContent>
+        <UiCardFooter>
+          <UiButton
+            variant="destructive"
+            class="w-full"
+            @click="onCleanupBoard"
+          >
+            <Icon
+              class="size-4"
+              name="lucide:trash"
+            />
+            Reset board
+          </UiButton>
+        </UiCardFooter>
+      </UiCard>
+      <AutomatonForm @submit="handleAutomatonSubmit" />
     </div>
   </div>
 </template>

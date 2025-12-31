@@ -1,6 +1,7 @@
 <template>
   <div>
     <NuxtRouteAnnouncer />
-    <AppCanvas />
+    <NuxtPage />
+    <!-- <AppCanvas /> -->
   </div>
 </template>

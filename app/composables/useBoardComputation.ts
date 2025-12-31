@@ -10,16 +10,21 @@ interface State {
 type Automaton = State[]
 
 export function useBoardComputation(
-  boardHeight: number,
-  boardWidth: number,
-  currentAutomaton: Automaton,
+  boardSize: Ref<number>,
+  currentAutomaton: Ref<Automaton>,
 ) {
-  let currentBoard = createBoard(boardHeight, boardWidth)
-  let nextBoard = createBoard(boardHeight, boardWidth)
+  const currentBoard = ref(createBoard(boardSize.value, boardSize.value))
+  const nextBoard = ref(createBoard(boardSize.value, boardSize.value))
+
+  watch(boardSize, () => {
+    console.log('boardSize changed, changing boards')
+    currentBoard.value = createBoard(boardSize.value, boardSize.value)
+    nextBoard.value = createBoard(boardSize.value, boardSize.value)
+  })
 
   function countNeighborStates(centerRow: number, centerCol: number): number[] {
     // Array to count how many neighbors are in each state (indexed by state value)
-    const stateCount = Array.from({ length: currentAutomaton.length }, () => 0)
+    const stateCount = Array.from({ length: currentAutomaton.value.length }, () => 0)
 
     // Check all 8 surrounding cells (3x3 grid minus the center)
     for (let rowOffset = -1; rowOffset <= 1; rowOffset++) {
@@ -30,9 +35,9 @@ export function useBoardComputation(
           const neighborCol = centerCol + colOffset
 
           // Check if neighbor is within board bounds
-          if (neighborRow >= 0 && neighborRow < boardHeight) {
-            if (neighborCol >= 0 && neighborCol < boardWidth) {
-              const currentRow = currentBoard[neighborRow]
+          if (neighborRow >= 0 && neighborRow < boardSize.value) {
+            if (neighborCol >= 0 && neighborCol < boardSize.value) {
+              const currentRow = currentBoard.value[neighborRow]
               if (currentRow !== undefined) {
                 const neighborState = currentRow[neighborCol]
                 if (neighborState !== undefined && stateCount[neighborState] !== undefined) {
@@ -80,10 +85,10 @@ export function useBoardComputation(
 
   function computeNextBoard() {
     // Iterate through every cell on the board
-    for (let row = 0; row < boardHeight; row++) {
-      for (let col = 0; col < boardWidth; col++) {
+    for (let row = 0; row < boardSize.value; row++) {
+      for (let col = 0; col < boardSize.value; col++) {
         // Step 1: Get the current state of this cell
-        const currentRow = currentBoard[row]
+        const currentRow = currentBoard.value[row]
         if (currentRow === undefined) {
           continue
         }
@@ -100,7 +105,7 @@ export function useBoardComputation(
         const neighborKey = neighborCounts.join('')
 
         // Step 4: Look up the state definition for the current cell
-        const stateDefinition = currentAutomaton[currentCellState]
+        const stateDefinition = currentAutomaton.value[currentCellState]
         if (stateDefinition === undefined) {
           continue
         }
@@ -123,7 +128,7 @@ export function useBoardComputation(
         }
 
         // Step 6: Apply the transition or use the default
-        const nextRow = nextBoard[row]
+        const nextRow = nextBoard.value[row]
         if (nextRow !== undefined) {
           if (nextState !== undefined) {
             // There's a specific rule for this configuration
@@ -140,20 +145,20 @@ export function useBoardComputation(
 
   function renderNextBoard() {
     computeNextBoard();
-    [currentBoard, nextBoard] = [nextBoard, currentBoard]
+    [currentBoard.value, nextBoard.value] = [nextBoard.value, currentBoard.value]
   }
 
   function cleanupBoard() {
-    const newCurrentBoard = createBoard(boardHeight, boardWidth)
-    const newNextBoard = createBoard(boardHeight, boardWidth)
+    const newCurrentBoard = createBoard(boardSize.value, boardSize.value)
+    const newNextBoard = createBoard(boardSize.value, boardSize.value)
 
     // Clear existing arrays
-    currentBoard.length = 0
-    nextBoard.length = 0
+    currentBoard.value.length = 0
+    nextBoard.value.length = 0
 
     // Fill with new data
-    currentBoard.push(...newCurrentBoard)
-    nextBoard.push(...newNextBoard)
+    currentBoard.value.push(...newCurrentBoard)
+    nextBoard.value.push(...newNextBoard)
   }
 
   return {

@@ -1,7 +1,7 @@
 export function useControls(renderNextBoard: () => void) {
   const speedSlider = ref<number[]>([600])
   const interval = computed(() => speedSlider.value[0] || 600)
-  const currentBrush = ref<number>(0)
+  const currentBrush = ref<number>(1)
 
   const { pause, resume, isActive: isAutoPlaying, reset } = useInterval(interval, {
     controls: true,

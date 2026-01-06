@@ -1,34 +1,34 @@
 <script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
-import { AnimatePresence, motion } from 'motion-v'
+import type { HTMLAttributes } from 'vue';
+import { AnimatePresence, motion } from 'motion-v';
 
 const props = defineProps<{
-  label?: string
-  icon?: string
-  hint?: string
-  modelValue?: any
-  name?: string
-  id?: string
-  rules?: any
-  validateOnMount?: boolean
-  type?: string
-  placeholder?: string
-  value?: any
-  required?: boolean
-  disabled?: boolean
-  class?: HTMLAttributes['class']
-}>()
+  label?: string;
+  icon?: string;
+  hint?: string;
+  modelValue?: any;
+  name?: string;
+  id?: string;
+  rules?: any;
+  validateOnMount?: boolean;
+  type?: string;
+  placeholder?: string;
+  value?: any;
+  required?: boolean;
+  disabled?: boolean;
+  class?: HTMLAttributes['class'];
+}>();
 
 const variants = {
   initial: { opacity: 0, y: -2 },
   animate: { opacity: 1, y: 0 },
-}
+};
 
 const styles = tv({
   base: 'flex gap-3',
-})
+});
 
-const inputId = props.id || useId()
+const inputId = props.id || useId();
 
 const { errorMessage, checked, handleChange } = useField(
   () => props.name || inputId,
@@ -41,7 +41,7 @@ const { errorMessage, checked, handleChange } = useField(
     checkedValue: props.value || true,
     syncVModel: true,
   },
-)
+);
 </script>
 
 <template>
@@ -58,15 +58,31 @@ const { errorMessage, checked, handleChange } = useField(
       @update:model-value="handleChange"
     />
     <div class="flex flex-col gap-1.5 leading-[1.25]">
-      <slot name="label" :error-message="errorMessage" :checked="checked">
-        <UiLabel v-if="label" :for="inputId" :class="[errorMessage && 'text-destructive']">
+      <slot
+        name="label"
+        :error-message="errorMessage"
+        :checked="checked"
+      >
+        <UiLabel
+          v-if="label"
+          :for="inputId"
+          :class="[errorMessage && 'text-destructive']"
+        >
           {{
             label
           }}
         </UiLabel>
       </slot>
-      <AnimatePresence as="div" multiple mode="wait">
-        <slot name="hint" :error-message="errorMessage" :checked="checked">
+      <AnimatePresence
+        as="div"
+        multiple
+        mode="wait"
+      >
+        <slot
+          name="hint"
+          :error-message="errorMessage"
+          :checked="checked"
+        >
           <motion.p
             v-if="hint && !errorMessage"
             :variants
@@ -79,7 +95,11 @@ const { errorMessage, checked, handleChange } = useField(
             {{ hint }}
           </motion.p>
         </slot>
-        <slot name="errorMessage" :error-message="errorMessage" :checked="checked">
+        <slot
+          name="errorMessage"
+          :error-message="errorMessage"
+          :checked="checked"
+        >
           <motion.p
             v-if="errorMessage"
             :variants

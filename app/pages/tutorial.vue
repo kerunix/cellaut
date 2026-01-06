@@ -2,7 +2,7 @@
 useSeoMeta({
   title: 'Tutorial - Creating Your Own Automaton',
   description: 'Learn how to create custom cellular automata with neighbor patterns and rules',
-})
+});
 </script>
 
 <template>
@@ -363,8 +363,14 @@ useSeoMeta({
                 Head back to the app and start experimenting with your own patterns!
               </p>
               <NuxtLink to="/app">
-                <UiButton variant="secondary" size="lg">
-                  <Icon name="lucide:arrow-left" class="size-4 mr-2" />
+                <UiButton
+                  variant="secondary"
+                  size="lg"
+                >
+                  <Icon
+                    name="lucide:arrow-left"
+                    class="size-4 mr-2"
+                  />
                   Back to App
                 </UiButton>
               </NuxtLink>

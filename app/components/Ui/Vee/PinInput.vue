@@ -1,28 +1,28 @@
 <script lang="ts" setup>
-import type { PinInputRootProps } from 'reka-ui'
-import { motion } from 'motion-v'
+import type { PinInputRootProps } from 'reka-ui';
+import { motion } from 'motion-v';
 
 const props = defineProps<
   Omit<PinInputRootProps, 'as' | 'asChild'> & {
-    label?: string
-    hint?: string
-    id?: string
-    rules?: any
-    validateOnMount?: boolean
-    separator?: string
-    inputCount?: number
+    label?: string;
+    hint?: string;
+    id?: string;
+    rules?: any;
+    validateOnMount?: boolean;
+    separator?: string;
+    inputCount?: number;
   }
->()
+>();
 
 const emits = defineEmits<{
-  'complete': [value: string[]]
-  'update:modelValue': [value: string[]]
-}>()
+  'complete': [value: string[]];
+  'update:modelValue': [value: string[]];
+}>();
 
 const variants = {
   initial: { opacity: 0, y: -2 },
   animate: { opacity: 1, y: 0 },
-}
+};
 
 const forwarded = reactiveOmit(
   props,
@@ -32,15 +32,15 @@ const forwarded = reactiveOmit(
   'rules',
   'validateOnMount',
   'modelValue',
-)
-const inputId = props.id || useId()
+);
+const inputId = props.id || useId();
 
 const { errorMessage, value } = useField(() => props.name || inputId, props.rules, {
   initialValue: props.modelValue || [],
   label: props.label,
   validateOnMount: props.validateOnMount,
   syncVModel: true,
-})
+});
 </script>
 
 <template>
@@ -48,9 +48,13 @@ const { errorMessage, value } = useField(() => props.name || inputId, props.rule
     <UiLabel
       v-if="label"
       :for="inputId"
-      class="mb-2" :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
+      class="mb-2"
+      :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
     >
-      <span>{{ label }} <span v-if="required" class="text-destructive">*</span></span>
+      <span>{{ label }} <span
+        v-if="required"
+        class="text-destructive"
+      >*</span></span>
     </UiLabel>
     <div class="relative">
       <UiPinInput
@@ -61,7 +65,11 @@ const { errorMessage, value } = useField(() => props.name || inputId, props.rule
         @complete="emits('complete', $event)"
       />
     </div>
-    <AnimatePresence as="div" multiple mode="wait">
+    <AnimatePresence
+      as="div"
+      multiple
+      mode="wait"
+    >
       <motion.p
         v-if="hint && !errorMessage"
         :variants

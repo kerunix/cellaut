@@ -1,17 +1,17 @@
 <script setup lang="ts">
-const boardSize = ref(200)
-const canvasSize = 1200
+const boardSize = ref(200);
+const canvasSize = 1200;
 
 interface State {
-  color: string
-  default: number
-  name: string
+  color: string;
+  default: number;
+  name: string;
   transitions: {
-    [key: string]: number
-  }
+    [key: string]: number;
+  };
 }
 
-type Automaton = State[]
+type Automaton = State[];
 
 const _Seeds: Automaton = [
   {
@@ -28,7 +28,7 @@ const _Seeds: Automaton = [
     color: '#FF5050',
     name: 'Alive',
   },
-]
+];
 
 const GoL: Automaton = [
   {
@@ -48,7 +48,7 @@ const GoL: Automaton = [
     color: '#FF5050',
     name: 'Alive',
   },
-]
+];
 
 const _BB: Automaton = [
   // 0 - Dead
@@ -74,21 +74,17 @@ const _BB: Automaton = [
     color: '#50FF50',
     name: 'Dying',
   },
-]
+];
 
-const currentAutomaton = ref<Automaton>(GoL)
+const currentAutomaton = ref<Automaton>(GoL);
 
 const { currentBoard, renderNextBoard, cleanupBoard } = useBoardComputation(
   boardSize,
   currentAutomaton,
-)
+);
 
-const { initialize, render, handleBoardClick, canvas, gridColor, showGrid } = useCanvasRenderer(
-  boardSize,
-  canvasSize,
-  currentBoard,
-  currentAutomaton,
-)
+const { initialize, render, handleBoardClick, canvas, gridColor, showGrid }
+  = useCanvasRenderer(boardSize, canvasSize, currentBoard, currentAutomaton);
 
 const {
   speedSlider,
@@ -100,28 +96,28 @@ const {
   handleAutoPlay,
   handlePause,
 } = useControls(() => {
-  renderNextBoard()
-  render('useControl')
-})
+  renderNextBoard();
+  render('useControl');
+});
 
 onMounted(() => {
-  initialize()
-  render('mounted')
-})
+  initialize();
+  render('mounted');
+});
 
 function onCleanupBoard() {
-  cleanupBoard()
-  pause()
-  reset()
-  render('cleanup')
+  cleanupBoard();
+  pause();
+  reset();
+  render('cleanup');
 }
 
 function onBoardClick(event: PointerEvent) {
-  handleBoardClick(event, currentBrush.value)
+  handleBoardClick(event, currentBrush.value);
 }
 
 function handleAutomatonSubmit(automaton: Automaton) {
-  currentAutomaton.value = automaton
+  currentAutomaton.value = automaton;
 }
 </script>
 
@@ -130,7 +126,11 @@ function handleAutomatonSubmit(automaton: Automaton) {
     <h1 class="text-4xl text-foreground text-center py-8">
       Cellaut
     </h1>
-    <p>A cellular automaton engine. Use the form under the canvas to generate rules for any cellular automaton, then paint on the canvas, and run the simulation.</p>
+    <p>
+      A cellular automaton engine. Use the form under the canvas to generate
+      rules for any cellular automaton, then paint on the canvas, and run the
+      simulation.
+    </p>
     <div class="w-full flex gap-3.5">
       <canvas
         ref="canvas"
@@ -139,19 +139,26 @@ function handleAutomatonSubmit(automaton: Automaton) {
       <UiCard class="grow">
         <UiCardHeader>
           <UiCardTitle>Controls</UiCardTitle>
-          <UiCardDescription>Control you automaton's configuration</UiCardDescription>
+          <UiCardDescription>
+            Control you automaton's configuration
+          </UiCardDescription>
         </UiCardHeader>
         <UiCardContent class="grow">
           <div class="w-full flex flex-col gap-3">
             <div class="flex flex-col gap-8 grow">
               <fieldset>
                 <UiLabel as-child>
-                  <legend>
-                    Choose a state to paint cells
-                  </legend>
+                  <legend>Choose a state to paint cells</legend>
                 </UiLabel>
-                <UiRadioGroup v-model="currentBrush" class="flex gap-3.5 items-center mt-2">
-                  <div v-for="(state, index) in currentAutomaton" :key="state.name" class="flex items-center gap-2">
+                <UiRadioGroup
+                  v-model="currentBrush"
+                  class="flex gap-3.5 items-center mt-2"
+                >
+                  <div
+                    v-for="(state, index) in currentAutomaton"
+                    :key="state.name"
+                    class="flex items-center gap-2"
+                  >
                     <UiRadioGroupItem :value="index" />
                     <UiLabel>{{ state.name }}</UiLabel>
                   </div>
@@ -182,15 +189,22 @@ function handleAutomatonSubmit(automaton: Automaton) {
                 />
               </div>
               <div class="flex items-center gap-2">
-                <UiCheckbox id="checkbox-terms" v-model="showGrid" />
+                <UiCheckbox
+                  id="checkbox-terms"
+                  v-model="showGrid"
+                />
                 <UiLabel for="checkbox-terms">
                   Show grid
                 </UiLabel>
               </div>
-              <div v-if="showGrid" class="space-y-4">
+              <div
+                v-if="showGrid"
+                class="space-y-4"
+              >
                 <UiLabel for="gridColor">
-                  Size (rows an columns) of the board
+                  Grid Color
                 </UiLabel>
+
                 <UiInput
                   v-model="gridColor"
                   name="gridColor"

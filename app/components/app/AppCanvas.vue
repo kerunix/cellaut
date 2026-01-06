@@ -1,19 +1,19 @@
 <script setup lang="ts">
-const boardHeight = 90
-const boardWidth = 90
-const canvasHeight = 900
-const canvasWidth = 900
+const boardHeight = 90;
+const boardWidth = 90;
+const canvasHeight = 900;
+const canvasWidth = 900;
 
 interface State {
-  color: string
-  default: number
-  name: string
+  color: string;
+  default: number;
+  name: string;
   transitions: {
-    [key: string]: number
-  }
+    [key: string]: number;
+  };
 }
 
-type Automaton = State[]
+type Automaton = State[];
 
 const _Seeds: Automaton = [
   {
@@ -30,7 +30,7 @@ const _Seeds: Automaton = [
     color: '#FF5050',
     name: 'Alive',
   },
-]
+];
 
 const GoL: Automaton = [
   {
@@ -50,7 +50,7 @@ const GoL: Automaton = [
     color: '#FF5050',
     name: 'Alive',
   },
-]
+];
 
 const _BB: Automaton = [
   // 0 - Dead
@@ -76,15 +76,15 @@ const _BB: Automaton = [
     color: '#50FF50',
     name: 'Dying',
   },
-]
+];
 
-const currentAutomaton = ref<Automaton>(GoL)
+const currentAutomaton = ref<Automaton>(GoL);
 
 const { currentBoard, renderNextBoard, cleanupBoard } = useBoardComputation(
   boardHeight,
   boardWidth,
   currentAutomaton,
-)
+);
 
 const { initialize, render, handleBoardClick, canvas } = useCanvasRenderer(
   boardHeight,
@@ -93,7 +93,7 @@ const { initialize, render, handleBoardClick, canvas } = useCanvasRenderer(
   canvasWidth,
   currentBoard,
   currentAutomaton,
-)
+);
 
 const {
   speedSlider,
@@ -105,28 +105,28 @@ const {
   handleAutoPlay,
   handlePause,
 } = useControls(() => {
-  renderNextBoard()
-  render()
-})
+  renderNextBoard();
+  render();
+});
 
 onMounted(() => {
-  initialize()
-  render()
-})
+  initialize();
+  render();
+});
 
 function onCleanupBoard() {
-  cleanupBoard()
-  pause()
-  reset()
-  render()
+  cleanupBoard();
+  pause();
+  reset();
+  render();
 }
 
 function onBoardClick(event: PointerEvent) {
-  handleBoardClick(event, currentBrush.value)
+  handleBoardClick(event, currentBrush.value);
 }
 
 function handleAutomatonSubmit(automaton: Automaton) {
-  currentAutomaton.value = automaton
+  currentAutomaton.value = automaton;
 }
 </script>
 
@@ -188,8 +188,15 @@ function handleAutomatonSubmit(automaton: Automaton) {
                     Choose a state to paint cells
                   </legend>
                 </UiLabel>
-                <UiRadioGroup v-model="currentBrush" class="flex gap-3.5 items-center mt-2">
-                  <div v-for="(state, index) in currentAutomaton" :key="state.name" class="flex items-center gap-2">
+                <UiRadioGroup
+                  v-model="currentBrush"
+                  class="flex gap-3.5 items-center mt-2"
+                >
+                  <div
+                    v-for="(state, index) in currentAutomaton"
+                    :key="state.name"
+                    class="flex items-center gap-2"
+                  >
                     <UiRadioGroupItem :value="index" />
                     <UiLabel>{{ state.name }}</UiLabel>
                   </div>

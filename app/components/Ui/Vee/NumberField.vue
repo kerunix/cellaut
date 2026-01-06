@@ -1,60 +1,60 @@
 <script lang="ts" setup>
-import type { NumberFieldRootProps } from 'reka-ui'
-import { motion } from 'motion-v'
+import type { NumberFieldRootProps } from 'reka-ui';
+import { motion } from 'motion-v';
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 const variants = {
   initial: { opacity: 0, y: -2 },
   animate: { opacity: 1, y: 0 },
-}
+};
 
 interface Props extends NumberFieldRootProps {
   /**
    * The label to display above the field
    */
-  label?: string
+  label?: string;
   /**
    * The label hint to display next to the label.
    */
-  labelHint?: string
+  labelHint?: string;
   /**
    * Hint to display below the input field.
    */
-  hint?: string
+  hint?: string;
   /**
    * Whether the field is disabled.
    */
-  disabled?: boolean
+  disabled?: boolean;
   /**
    * The name of the field, used for form submission.
    */
-  name?: string
+  name?: string;
   /**
    * The id of the input element.
    */
-  id?: string
+  id?: string;
   /**
    * Rules for the field validation.
    */
-  rules?: any
+  rules?: any;
   /**
    * Whether to validate the field on mount.
    */
-  validateOnMount?: boolean
+  validateOnMount?: boolean;
   /**
    * Whether the field is required.
    */
-  required?: boolean
+  required?: boolean;
 }
-const inputId = computed(() => props.id || useId())
+const inputId = computed(() => props.id || useId());
 
 const { errorMessage, value } = useField(() => props.name || inputId.value, props.rules, {
   initialValue: props.modelValue,
   label: props.label,
   validateOnMount: props.validateOnMount,
   syncVModel: true,
-})
+});
 </script>
 
 <template>
@@ -63,9 +63,13 @@ const { errorMessage, value } = useField(() => props.name || inputId.value, prop
       v-if="label"
       :for="inputId"
       :hint="labelHint"
-      class="mb-2" :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
+      class="mb-2"
+      :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
     >
-      <span>{{ label }} <span v-if="required" class="text-destructive">*</span></span>
+      <span>{{ label }} <span
+        v-if="required"
+        class="text-destructive"
+      >*</span></span>
     </UiLabel>
     <div class="relative">
       <UiNumberField
@@ -77,12 +81,22 @@ const { errorMessage, value } = useField(() => props.name || inputId.value, prop
         :aria-invalid="!!errorMessage"
         :name="name"
       >
-        <template v-for="(_, slotName) in $slots" #[slotName]="scope">
-          <slot :name="slotName" v-bind="scope" />
+        <template
+          v-for="(_, slotName) in $slots"
+          #[slotName]="scope"
+        >
+          <slot
+            :name="slotName"
+            v-bind="scope"
+          />
         </template>
       </UiNumberField>
     </div>
-    <AnimatePresence as="div" multiple mode="wait">
+    <AnimatePresence
+      as="div"
+      multiple
+      mode="wait"
+    >
       <motion.p
         v-if="hint && !errorMessage"
         :variants

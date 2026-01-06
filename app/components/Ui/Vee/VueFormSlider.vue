@@ -1,56 +1,56 @@
 <script lang="ts">
-import Slider from '@vueform/slider'
-import { useForwardPropsEmits } from 'reka-ui'
+import Slider from '@vueform/slider';
+import { useForwardPropsEmits } from 'reka-ui';
 
 export interface SliderFormatObject {
   /**
    * Prefix to prepend to the value.
    * @example "$"
    */
-  prefix?: string
+  prefix?: string;
   /**
    * Suffix to append to the value.
    * @example "USD"
    */
-  suffix?: string
+  suffix?: string;
   /**
    * Number of decimals to show.
    * @example 2
    */
-  decimals?: number
+  decimals?: number;
   /**
    * Character to use as thousand separator.
    * @example ","
    */
-  thousand?: string
+  thousand?: string;
 }
 
 export interface SliderProps {
   /**
    * The hint to display below the slider.
    */
-  hint?: string
+  hint?: string;
   /**
    * The rules for the slider. Used with vee-validate for validation.
    */
-  rules?: any
+  rules?: any;
   /**
    * Whether the slider should be validated on mount.
    */
-  validateOnMount?: boolean
+  validateOnMount?: boolean;
   /**
    * The label of the slider. Used with vee-validate for error messages
    */
-  label?: string
+  label?: string;
   /**
    * The name we want to give this slider in the form.
    */
-  name?: string
+  name?: string;
   /**
    * The id attribute of slider container DOM.
    * @default "slider"
    */
-  id?: string
+  id?: string;
   /**
    * Whether to update v-model only when the slider value is set and not while dragging.
    *
@@ -58,37 +58,37 @@ export interface SliderProps {
    *
    * @default true
    */
-  lazy?: boolean
+  lazy?: boolean;
   /**
    * Whether the slider should be disabled.
    * @default false
    */
-  disabled?: boolean
+  disabled?: boolean;
   /**
    * Minimum value of the slider.
    * @default 0
    */
-  min?: number
+  min?: number;
   /**
    * Maximum value of the slider.
    * @default 100
    */
-  max?: number
+  max?: number;
   /**
    * The jump between intervals. If `-1` it enables fractions (eg. `1.23`).
    * @default 1
    */
-  step?: number
+  step?: number;
   /**
    * Whether tooltips should show above handlers.
    * @default true
    */
-  tooltips?: boolean
+  tooltips?: boolean;
   /**
    * When tooltips should be shown.
    * @default "always"
    */
-  showTooltip?: 'always' | 'focus' | 'drag'
+  showTooltip?: 'always' | 'focus' | 'drag';
   /**
    * The step distance between two handles when their tooltips should be merged (when step is `-1` then `1` is assumed).
    *
@@ -107,7 +107,7 @@ export interface SliderProps {
    * ```
    * @default -1
    */
-  merge?: number
+  merge?: number;
   /**
    * Formats the tooltip.
    *
@@ -122,12 +122,12 @@ export interface SliderProps {
    *
    * thousand - eg , - 1,000
    */
-  format?: SliderFormatObject | ((value: number) => string | number)
+  format?: SliderFormatObject | ((value: number) => string | number);
   /**
    * The orientation of the slider.
    * @default "horizontal"
    */
-  orientation?: 'horizontal' | 'vertical'
+  orientation?: 'horizontal' | 'vertical';
   /**
    * The direction of the slider.
    *
@@ -135,7 +135,7 @@ export interface SliderProps {
    *
    * @default "ltr"
    */
-  direction?: 'ltr' | 'rtl'
+  direction?: 'ltr' | 'rtl';
   /**
    * The position of the slider tooltips.
    *
@@ -144,84 +144,84 @@ export interface SliderProps {
    * When null it equals to orientation default (`top` for `horizontal` and `left` for `vertical`).
    * @default null
    */
-  tooltipPosition?: null | 'top' | 'bottom' | 'left' | 'right'
+  tooltipPosition?: null | 'top' | 'bottom' | 'left' | 'right';
   /**
    * An object containing aria attributes to be added for each handle.
    */
-  aria?: Record<string, any>
+  aria?: Record<string, any>;
   /**
    * Sets the aria-labelledby attribute of handles.
    */
-  ariaLabelledby?: string
+  ariaLabelledby?: string;
   /**
    * Additional options for noUiSlider.
    * @see https://refreshless.com/nouislider/slider-options/
    */
-  options?: Record<string, any>
+  options?: Record<string, any>;
   /**
    * Initial value of the slider.
    */
-  modelValue?: any
-  value?: any
+  modelValue?: any;
+  value?: any;
   /**
    * An object of class names that gets merged with the default values
    */
-  classes?: Record<string, any>
+  classes?: Record<string, any>;
   /**
    * Whether the slider is required.
    *
    * @default false
    */
-  required?: boolean
+  required?: boolean;
 }
 
 export interface SliderEmits {
   /**
    * Emitted when dragging the slider is finished or it's value changed by clicking, keyboard or programmatically set.
    */
-  'change': [v: any]
+  'change': [v: any];
   /**
    * Emitted in the same scenarios as in `@change`, but also when the slider is being dragged if `lazy` option is disabled.
    */
-  'update': [v: any]
+  'update': [v: any];
   /**
    * Emitted in the same scenarios as in `@change`, but also when the slider's `.set()` method is called.
    */
-  'set': [v: any]
+  'set': [v: any];
   /**
    * Emitted while the slider moves.
    */
-  'slide': [v: any]
+  'slide': [v: any];
   /**
    * Emitted the slider connect moves while dragging.
    */
-  'drag': [v: any]
+  'drag': [v: any];
   /**
    * Emitted when the handle is activated and dragging started.
    */
-  'start': [v: any]
+  'start': [v: any];
   /**
    * Emitted when the dragging ended.
    */
-  'end': [v: any]
+  'end': [v: any];
   /**
    * Emitted when the slider's value is updated.
    */
-  'update:modelValue': [v: any]
+  'update:modelValue': [v: any];
 }
 </script>
 
 <script lang="ts" setup>
-defineOptions({ inheritAttrs: false })
+defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<SliderProps>(), {
   showTooltip: 'drag',
-})
+});
 
-const emits = defineEmits<SliderEmits>()
+const emits = defineEmits<SliderEmits>();
 
-const inputId = props.id || useId()
+const inputId = props.id || useId();
 
-const forwarded = useForwardPropsEmits(props, emits)
+const forwarded = useForwardPropsEmits(props, emits);
 
 const { errorMessage, value: model } = useField(
   () => props.name || props.id || useId(),
@@ -232,7 +232,7 @@ const { errorMessage, value: model } = useField(
     validateOnMount: props.validateOnMount,
     syncVModel: true,
   },
-)
+);
 </script>
 
 <template>
@@ -240,17 +240,35 @@ const { errorMessage, value: model } = useField(
     <UiLabel
       v-if="label"
       :for="inputId"
-      class="mb-2" :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
+      class="mb-2"
+      :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
     >
-      <span>{{ label }} <span v-if="required" class="text-destructive">*</span></span>
+      <span>{{ label }} <span
+        v-if="required"
+        class="text-destructive"
+      >*</span></span>
     </UiLabel>
-    <Slider v-bind="{ ...forwarded, ...$attrs }" v-model="model" />
-    <TransitionSlide group tag="div">
-      <p v-if="hint && !errorMessage" key="hint" class="mt-1.5 text-sm text-muted-foreground">
+    <Slider
+      v-bind="{ ...forwarded, ...$attrs }"
+      v-model="model"
+    />
+    <TransitionSlide
+      group
+      tag="div"
+    >
+      <p
+        v-if="hint && !errorMessage"
+        key="hint"
+        class="mt-1.5 text-sm text-muted-foreground"
+      >
         {{ hint }}
       </p>
 
-      <p v-if="errorMessage" key="errorMessage" class="mt-1.5 text-sm text-destructive">
+      <p
+        v-if="errorMessage"
+        key="errorMessage"
+        class="mt-1.5 text-sm text-destructive"
+      >
         {{ errorMessage }}
       </p>
     </TransitionSlide>

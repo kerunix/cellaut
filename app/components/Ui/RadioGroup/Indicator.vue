@@ -1,20 +1,20 @@
 <script lang="ts" setup>
-import type { RadioGroupIndicatorProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
-import { RadioGroupIndicator } from 'reka-ui'
+import type { RadioGroupIndicatorProps } from 'reka-ui';
+import type { HTMLAttributes } from 'vue';
+import { RadioGroupIndicator } from 'reka-ui';
 
 const props = defineProps<
   RadioGroupIndicatorProps & {
     /** Custom class(es) to add to the parent */
-    class?: HTMLAttributes['class']
+    class?: HTMLAttributes['class'];
     /** Icon to show */
-    icon?: string
+    icon?: string;
   }
->()
-const forwarded = reactiveOmit(props, 'class', 'icon')
+>();
+const forwarded = reactiveOmit(props, 'class', 'icon');
 const styles = tv({
   base: 'relative flex items-center justify-center',
-})
+});
 </script>
 
 <template>

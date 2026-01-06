@@ -1,30 +1,30 @@
 <!-- eslint-disable vue/html-self-closing -->
 <script lang="ts">
-import type { HTMLAttributes, InputHTMLAttributes } from 'vue'
+import type { HTMLAttributes, InputHTMLAttributes } from 'vue';
 
 export interface InputProps {
   /** Additional classes to add to the input */
-  class?: HTMLAttributes['class']
+  class?: HTMLAttributes['class'];
   /** The id of the input */
-  id?: string
+  id?: string;
   /** The name of the input */
-  name?: string
+  name?: string;
   /** The placeholder of the input */
-  placeholder?: string
+  placeholder?: string;
   /** Whether the input is disabled */
-  disabled?: boolean
+  disabled?: boolean;
   /** Whether the input is required */
-  required?: boolean
+  required?: boolean;
   /** The type of the input */
-  type?: InputHTMLAttributes['type']
+  type?: InputHTMLAttributes['type'];
   /** The value of the input */
-  modelValue?: any
+  modelValue?: any;
   /** The maximum length of the input */
-  maxlength?: number
+  maxlength?: number;
   /** The `RegExp` pattern of the input */
-  pattern?: string
+  pattern?: string;
   /** When `true`, the input will be focused when mounted */
-  autofocus?: boolean
+  autofocus?: boolean;
 }
 </script>
 
@@ -32,33 +32,33 @@ export interface InputProps {
 const props = withDefaults(defineProps<InputProps>(), {
   type: 'text',
   modelValue: '',
-})
+});
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
-}>()
+  'update:modelValue': [value: string];
+}>();
 
-const inputRef = useTemplateRef('input')
+const inputRef = useTemplateRef('input');
 
 function handleInput(event: Event) {
-  const target = event.target as HTMLInputElement
-  let value = target.value
+  const target = event.target as HTMLInputElement;
+  let value = target.value;
 
   /* val input with pattern */
   if (props.pattern) {
-    const regex = new RegExp(props.pattern)
+    const regex = new RegExp(props.pattern);
     value = Array.from(value)
       .filter(char => regex.test(char))
-      .join('')
+      .join('');
   }
 
   /* Handle maxlength */
   if (props.maxlength) {
-    value = value.slice(0, props.maxlength)
+    value = value.slice(0, props.maxlength);
   }
 
-  target.value = value
-  emit('update:modelValue', value)
+  target.value = value;
+  emit('update:modelValue', value);
 }
 
 const styles = tv({
@@ -74,15 +74,15 @@ const styles = tv({
       file: 'p-0 pr-3 text-muted-foreground/70 italic file:me-3 file:h-full file:border-0 file:border-r file:border-solid file:border-input file:bg-transparent file:px-3 file:text-sm file:font-medium file:text-foreground file:not-italic',
     },
   },
-})
+});
 
 onMounted(() => {
   if (props.autofocus) {
-    inputRef.value?.focus()
+    inputRef.value?.focus();
   }
-})
+});
 
-defineExpose({ inputRef })
+defineExpose({ inputRef });
 </script>
 
 <template>

@@ -1,8 +1,8 @@
 <script lang="ts">
-import type { NuxtLinkProps } from '#app/components'
-import type { HtmlHTMLAttributes } from 'vue'
-import { reactiveOmit } from '@vueuse/core'
-import { useForwardProps } from 'reka-ui'
+import type { NuxtLinkProps } from '#app/components';
+import type { HtmlHTMLAttributes } from 'vue';
+import { reactiveOmit } from '@vueuse/core';
+import { useForwardProps } from 'reka-ui';
 
 /**
  * Exported button styles that can be used by other components
@@ -59,38 +59,38 @@ export const buttonStyles = tv({
     variant: 'default',
     size: 'default',
   },
-})
-export type ButtonVariants = VariantProps<typeof buttonStyles>
+});
+export type ButtonVariants = VariantProps<typeof buttonStyles>;
 export type ButtonProps = NuxtLinkProps & {
   /** The type for the button */
-  type?: 'button' | 'submit' | 'reset'
+  type?: 'button' | 'submit' | 'reset';
   /** Whether the button is disabled */
-  disabled?: boolean
+  disabled?: boolean;
   /** Whether the button is loading */
-  loading?: boolean
+  loading?: boolean;
   /** The action to perform when the button is clicked */
-  onClick?: any
+  onClick?: any;
   /** The element to render the button as */
-  as?: string
+  as?: string;
   /** Custom class(es) to add to parent element */
-  class?: HtmlHTMLAttributes['class']
+  class?: HtmlHTMLAttributes['class'];
   /** The variant of the button */
-  variant?: ButtonVariants['variant']
+  variant?: ButtonVariants['variant'];
   /** The size of the button */
-  size?: ButtonVariants['size']
+  size?: ButtonVariants['size'];
   /**
    * The effect to apply to the button.
    */
-  effect?: ButtonVariants['effect']
+  effect?: ButtonVariants['effect'];
   /** The text to display in the button */
-  text?: string
+  text?: string;
   /** Should the icon be displayed on the `left` or the `right`? */
-  iconPlacement?: 'left' | 'right'
+  iconPlacement?: 'left' | 'right';
   /** The icon to display in the button */
-  icon?: string
+  icon?: string;
   /** The icon to display when the button is loading */
-  loadingIcon?: string
-}
+  loadingIcon?: string;
+};
 </script>
 
 <script setup lang="ts">
@@ -99,15 +99,15 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   loadingIcon: 'line-md:loading-loop',
   iconPlacement: 'left',
   loading: false,
-})
+});
 
 const elementType = computed(() => {
   if (props.as)
-    return props.as
+    return props.as;
   if (props.href || props.to || props.target)
-    return resolveComponent('NuxtLink')
-  return 'button'
-})
+    return resolveComponent('NuxtLink');
+  return 'button';
+});
 
 const forwarded = useForwardProps(
   reactiveOmit(
@@ -124,7 +124,7 @@ const forwarded = useForwardProps(
     'loadingIcon',
     'effect',
   ),
-)
+);
 </script>
 
 <template>
@@ -148,11 +148,18 @@ const forwarded = useForwardProps(
         v-if="icon && iconPlacement === 'left'"
         class="flex w-0 translate-x-[0%] pr-0 opacity-0 transition-all duration-200 group-hover:w-5 group-hover:translate-x-[0%] group-hover:pr-2 group-hover:opacity-100"
       >
-        <Icon :name="icon" class="size-4" />
+        <Icon
+          :name="icon"
+          class="size-4"
+        />
       </div>
     </slot>
     <slot name="loading">
-      <Icon v-if="loading" class="size-4 shrink-0" :name="loadingIcon" />
+      <Icon
+        v-if="loading"
+        class="size-4 shrink-0"
+        :name="loadingIcon"
+      />
     </slot>
     <slot>
       <span v-if="text">{{ text }}</span>
@@ -162,7 +169,10 @@ const forwarded = useForwardProps(
         v-if="icon && iconPlacement === 'right'"
         class="flex w-0 translate-x-full pl-0 opacity-0 transition-all duration-200 group-hover:w-5 group-hover:translate-x-0 group-hover:pl-2 group-hover:opacity-100"
       >
-        <Icon :name="icon" class="size-4" />
+        <Icon
+          :name="icon"
+          class="size-4"
+        />
       </div>
     </slot>
   </component>

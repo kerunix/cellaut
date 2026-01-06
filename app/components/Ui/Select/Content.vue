@@ -1,17 +1,17 @@
 <script lang="ts" setup>
-import type { SelectContentEmits, SelectContentProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
-import { SelectContent, useForwardPropsEmits } from 'reka-ui'
+import type { SelectContentEmits, SelectContentProps } from 'reka-ui';
+import type { HTMLAttributes } from 'vue';
+import { SelectContent, useForwardPropsEmits } from 'reka-ui';
 
-defineOptions({ inheritAttrs: false })
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
   defineProps<
     SelectContentProps & {
       /** Where to render the portal */
-      to?: string | HTMLElement
+      to?: string | HTMLElement;
       /** Custom class(es) to add to the parent */
-      class?: HTMLAttributes['class']
+      class?: HTMLAttributes['class'];
     }
   >(),
   {
@@ -21,10 +21,10 @@ const props = withDefaults(
     avoidCollisions: true,
     sticky: 'partial',
   },
-)
+);
 
-const emits = defineEmits<SelectContentEmits>()
-const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'to'), emits)
+const emits = defineEmits<SelectContentEmits>();
+const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'to'), emits);
 
 const styles = tv({
   base: 'relative z-50 max-h-(--reka-select-content-available-height) min-w-[8rem] origin-(--reka-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
@@ -35,7 +35,7 @@ const styles = tv({
       'item-aligned': '',
     },
   },
-})
+});
 </script>
 
 <template>

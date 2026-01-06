@@ -1,14 +1,14 @@
 <script lang="ts" setup>
-import type { SliderRootEmits, SliderRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
-import { SliderRoot, useForwardPropsEmits } from 'reka-ui'
+import type { SliderRootEmits, SliderRootProps } from 'reka-ui';
+import type { HTMLAttributes } from 'vue';
+import { SliderRoot, useForwardPropsEmits } from 'reka-ui';
 
 const props = withDefaults(
   defineProps<
     SliderRootProps & {
       /** Custom class(es) to add to parent element */
-      class?: HTMLAttributes['class']
-      showTooltip?: boolean
+      class?: HTMLAttributes['class'];
+      showTooltip?: boolean;
     }
   >(),
   {
@@ -19,55 +19,71 @@ const props = withDefaults(
     modelValue: () => [0],
     minStepsBetweenThumbs: 1,
   },
-)
+);
 
-const emits = defineEmits<SliderRootEmits>()
-const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits)
+const emits = defineEmits<SliderRootEmits>();
+const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits);
 
 const styles = tv({
   base: 'relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
-})
+});
 
-const showTooltipState = ref(false)
+const showTooltipState = ref(false);
 
 function handlePointerDown() {
   if (props.showTooltip) {
-    showTooltipState.value = true
+    showTooltipState.value = true;
   }
 }
 
 function handlePointerUp() {
   if (props.showTooltip) {
-    showTooltipState.value = false
+    showTooltipState.value = false;
   }
 }
 
 onMounted(() => {
   if (props.showTooltip) {
-    document.addEventListener('pointerup', handlePointerUp)
+    document.addEventListener('pointerup', handlePointerUp);
   }
-})
+});
 
 onUnmounted(() => {
   if (props.showTooltip) {
-    document.removeEventListener('pointerup', handlePointerUp)
+    document.removeEventListener('pointerup', handlePointerUp);
   }
-})
+});
 </script>
 
 <template>
-  <SliderRoot data-slot="slider" v-bind="forwarded" :class="styles({ class: props.class })">
+  <SliderRoot
+    data-slot="slider"
+    v-bind="forwarded"
+    :class="styles({ class: props.class })"
+  >
     <slot :props="props">
-      <slot name="track" :props="props">
+      <slot
+        name="track"
+        :props="props"
+      >
         <UiSliderTrack>
-          <slot name="range" :props="props">
+          <slot
+            name="range"
+            :props="props"
+          >
             <UiSliderRange />
           </slot>
         </UiSliderTrack>
       </slot>
-      <slot name="thumb" :props="props">
+      <slot
+        name="thumb"
+        :props="props"
+      >
         <template v-if="showTooltip">
-          <UiTooltipProvider v-for="(_, key) in modelValue?.length" :key="key">
+          <UiTooltipProvider
+            v-for="(_, key) in modelValue?.length"
+            :key="key"
+          >
             <UiTooltip :open="showTooltipState">
               <UiTooltipTrigger as-child>
                 <UiSliderThumb
@@ -88,7 +104,10 @@ onUnmounted(() => {
           </UiTooltipProvider>
         </template>
         <template v-else>
-          <UiSliderThumb v-for="(t, i) in modelValue?.length" :key="i" />
+          <UiSliderThumb
+            v-for="(t, i) in modelValue?.length"
+            :key="i"
+          />
         </template>
       </slot>
     </slot>

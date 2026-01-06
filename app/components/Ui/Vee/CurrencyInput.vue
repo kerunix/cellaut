@@ -1,39 +1,39 @@
 <script lang="ts" setup>
-import type { CurrencyInputOptions } from 'vue-currency-input'
-import { AnimatePresence, motion } from 'motion-v'
+import type { CurrencyInputOptions } from 'vue-currency-input';
+import { AnimatePresence, motion } from 'motion-v';
 
 const props = defineProps<{
-  label?: string
-  labelHint?: string
-  icon?: string
-  hint?: string
-  disabled?: boolean
-  modelValue?: string
-  name?: string
-  id?: string
-  rules?: any
-  validateOnMount?: boolean
-  type?: string
-  placeholder?: string
-  options?: CurrencyInputOptions
-  required?: boolean
-}>()
+  label?: string;
+  labelHint?: string;
+  icon?: string;
+  hint?: string;
+  disabled?: boolean;
+  modelValue?: string;
+  name?: string;
+  id?: string;
+  rules?: any;
+  validateOnMount?: boolean;
+  type?: string;
+  placeholder?: string;
+  options?: CurrencyInputOptions;
+  required?: boolean;
+}>();
 
 const variants = {
   initial: { opacity: 0, y: -2 },
   animate: { opacity: 1, y: 0 },
-}
+};
 
-const inputId = useId()
+const inputId = useId();
 
-const hasIcon = computed(() => Boolean(props.icon) || Boolean(useSlots().icon))
+const hasIcon = computed(() => Boolean(props.icon) || Boolean(useSlots().icon));
 
 const { errorMessage, value } = useField(() => props.name || inputId, props.rules, {
   initialValue: props.modelValue,
   label: props.label,
   validateOnMount: props.validateOnMount,
   syncVModel: true,
-})
+});
 </script>
 
 <template>
@@ -42,14 +42,25 @@ const { errorMessage, value } = useField(() => props.name || inputId, props.rule
       v-if="label"
       :for="inputId"
       :hint="labelHint"
-      class="mb-2" :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
+      class="mb-2"
+      :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
     >
-      <span>{{ label }} <span v-if="required" class="text-destructive">*</span></span>
+      <span>{{ label }} <span
+        v-if="required"
+        class="text-destructive"
+      >*</span></span>
     </UiLabel>
     <div class="relative">
       <slot name="icon">
-        <span v-if="hasIcon" class="absolute inset-y-0 left-3 flex items-center justify-center">
-          <Icon v-if="icon" :name="icon" class="size-4 text-muted-foreground/70" />
+        <span
+          v-if="hasIcon"
+          class="absolute inset-y-0 left-3 flex items-center justify-center"
+        >
+          <Icon
+            v-if="icon"
+            :name="icon"
+            class="size-4 text-muted-foreground/70"
+          />
         </span>
       </slot>
       <UiCurrencyInput
@@ -65,8 +76,16 @@ const { errorMessage, value } = useField(() => props.name || inputId, props.rule
         :options="options"
       />
     </div>
-    <AnimatePresence multiple as="div" mode="wait">
-      <slot name="hint" :error-message="errorMessage" :value>
+    <AnimatePresence
+      multiple
+      as="div"
+      mode="wait"
+    >
+      <slot
+        name="hint"
+        :error-message="errorMessage"
+        :value
+      >
         <motion.p
           v-if="hint && !errorMessage"
           :variants
@@ -79,7 +98,11 @@ const { errorMessage, value } = useField(() => props.name || inputId, props.rule
           {{ hint }}
         </motion.p>
       </slot>
-      <slot name="errorMessage" :error-message="errorMessage" :value>
+      <slot
+        name="errorMessage"
+        :error-message="errorMessage"
+        :value
+      >
         <motion.p
           v-if="errorMessage"
           :variants

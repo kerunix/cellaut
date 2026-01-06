@@ -1,20 +1,20 @@
 <script lang="ts" setup>
-import type { AvatarFallbackProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
-import { AvatarFallback } from 'reka-ui'
+import type { AvatarFallbackProps } from 'reka-ui';
+import type { HTMLAttributes } from 'vue';
+import { AvatarFallback } from 'reka-ui';
 
 const props = defineProps<
   AvatarFallbackProps & {
     /** The text to display inside the avatar */
-    fallback?: string
+    fallback?: string;
     /** Custom class(es) to add to the element */
-    class?: HTMLAttributes['class']
+    class?: HTMLAttributes['class'];
   }
->()
-const forwarded = reactiveOmit(props, 'class', 'fallback')
+>();
+const forwarded = reactiveOmit(props, 'class', 'fallback');
 const styles = tv({
   base: 'flex size-full items-center justify-center rounded-full bg-muted',
-})
+});
 </script>
 
 <template>

@@ -1,64 +1,64 @@
 <script lang="ts">
-import Multiselect from '@vueform/multiselect'
-import { motion } from 'motion-v'
-import { useForwardPropsEmits } from 'reka-ui'
+import Multiselect from '@vueform/multiselect';
+import { motion } from 'motion-v';
+import { useForwardPropsEmits } from 'reka-ui';
 
-import '@vueform/multiselect/themes/default.css'
+import '@vueform/multiselect/themes/default.css';
 
-type OptionValue = string | number | boolean | Record<string, any>
-type OptionItem = OptionValue | Record<string, any>
+type OptionValue = string | number | boolean | Record<string, any>;
+type OptionItem = OptionValue | Record<string, any>;
 
 export interface MultiselectInstance {
   /**
    * Opens the options dropdown.
    */
-  open: () => void
+  open: () => void;
 
   /**
    * Closes the options dropdown.
    */
-  close: () => void
+  close: () => void;
 
   /**
    * Selects a given option by object.
    */
-  select: (option: any) => void
+  select: (option: any) => void;
 
   /**
    * Deselects a given option by object.
    */
-  deselect: (option: any) => void
+  deselect: (option: any) => void;
 
   /**
    * Alias for `deselect`.
    */
-  remove: (option: any) => void
+  remove: (option: any) => void;
 
   /**
    * Selects all options (if using `multiple` or `tags` mode).
    */
-  selectAll: () => void
+  selectAll: () => void;
 
   /**
    * Deselects all selected options.
    */
-  clear: () => void
+  clear: () => void;
 
   /**
    * Clears the current search input.
    */
-  clearSearch: () => void
+  clearSearch: () => void;
 
   /**
    * Refreshes async options list.
    * @param callback Function to call after refreshing
    */
-  refreshOptions: (callback?: () => void) => void
+  refreshOptions: (callback?: () => void) => void;
 
   /**
    * Sets the active pointer to a specific option.
    */
-  setPointer: (option: any) => void
+  setPointer: (option: any) => void;
 }
 
 export interface MultiselectSlots {
@@ -66,35 +66,35 @@ export interface MultiselectSlots {
    * Rendered as placeholder when no value is selected
    * and the `placeholder` prop is defined.
    */
-  placeholder: () => any
+  placeholder: () => any;
 
   /**
    * Rendered before the options list.
    */
-  beforelist: () => any
+  beforelist: () => any;
 
   /**
    * Rendered after the options list.
    */
-  afterlist: () => any
+  afterlist: () => any;
 
   /**
    * Rendered when using `multiple` mode and options are selected.
    * @param values The selected values array.
    */
-  multiplelabel: (props: { values: any[] }) => any
+  multiplelabel: (props: { values: any[] }) => any;
 
   /**
    * Rendered when the options list is empty.
    * Defaults to `noOptionsText`.
    */
-  nooptions: () => any
+  nooptions: () => any;
 
   /**
    * Rendered when search yields no matching results.
    * Defaults to `noResultsText`.
    */
-  noresults: () => any
+  noresults: () => any;
 
   /**
    * Renders the group label for an option group.
@@ -104,10 +104,10 @@ export interface MultiselectSlots {
    * @param isSelected Function to check if the group is selected.
    */
   grouplabel: (props: {
-    group: any
-    isPointed: (option: any) => boolean
-    isSelected: (option: any) => boolean
-  }) => any
+    group: any;
+    isPointed: (option: any) => boolean;
+    isSelected: (option: any) => boolean;
+  }) => any;
 
   /**
    * Renders a single option in the dropdown.
@@ -118,17 +118,17 @@ export interface MultiselectSlots {
    * @param search Current search query string.
    */
   option: (props: {
-    option: any
-    isPointed: (option: any) => boolean
-    isSelected: (option: any) => boolean
-    search: string
-  }) => any
+    option: any;
+    isPointed: (option: any) => boolean;
+    isSelected: (option: any) => boolean;
+    search: string;
+  }) => any;
 
   /**
    * Renders the label in single-select mode.
    * @param value The selected option object.
    */
-  singlelabel: (props: { value: any }) => any
+  singlelabel: (props: { value: any }) => any;
 
   /**
    * Renders each tag in `tags` mode.
@@ -137,7 +137,7 @@ export interface MultiselectSlots {
    * @param handleTagRemove Function to remove the tag.
    * @param disabled Whether the tag is disabled.
    */
-  tag: (props: { option: any, handleTagRemove: () => void, disabled: boolean }) => any
+  tag: (props: { option: any; handleTagRemove: () => void; disabled: boolean }) => any;
 
   /**
    * Renders the caret (dropdown arrow).
@@ -145,24 +145,24 @@ export interface MultiselectSlots {
    * @param handleCaretClick Function to toggle dropdown.
    * @param isOpen Whether the dropdown is open.
    */
-  caret: (props: { handleCaretClick: () => void, isOpen: boolean }) => any
+  caret: (props: { handleCaretClick: () => void; isOpen: boolean }) => any;
 
   /**
    * Renders the clear (remove) icon.
    *
    * @param clear Method to clear the current value(s).
    */
-  clear: (props: { clear: () => void }) => any
+  clear: (props: { clear: () => void }) => any;
 
   /**
    * Renders a loader icon during async fetching.
    */
-  spinner: () => any
+  spinner: () => any;
 
   /**
    * Renders a loader icon during infinite scroll loading.
    */
-  infinite: () => any
+  infinite: () => any;
 }
 
 export interface MultiselectEmits<T = any> {
@@ -172,7 +172,7 @@ export interface MultiselectEmits<T = any> {
    * @param value - The updated value.
    * @param select$ - The Multiselect component instance.
    */
-  'change': [value: any, select$: MultiselectInstance]
+  'change': [value: any, select$: MultiselectInstance];
 
   /**
    * Emitted after an option or tag is selected.
@@ -181,7 +181,7 @@ export interface MultiselectEmits<T = any> {
    * @param option - The option object that was selected.
    * @param select$ - The Multiselect component instance.
    */
-  'select': [value: any, option: any, select$: MultiselectInstance]
+  'select': [value: any, option: any, select$: MultiselectInstance];
 
   /**
    * Emitted after an option or tag is deselected or removed.
@@ -191,21 +191,21 @@ export interface MultiselectEmits<T = any> {
    * @param select$ - The Multiselect component instance.
    */
 
-  'deselect': [value: any, option: any, select$: any]
+  'deselect': [value: any, option: any, select$: any];
 
   /**
    * Emitted when the options dropdown is opened.
    *
    * @param select$ - The Multiselect component instance.
    */
-  'open': [select$: MultiselectInstance]
+  'open': [select$: MultiselectInstance];
 
   /**
    * Emitted when the options dropdown is closed.
    *
    * @param select$ - The Multiselect component instance.
    */
-  'close': [select$: MultiselectInstance]
+  'close': [select$: MultiselectInstance];
 
   /**
    * Emitted when the search input query changes.
@@ -213,7 +213,7 @@ export interface MultiselectEmits<T = any> {
    * @param query - The current search query.
    * @param select$ - The Multiselect component instance.
    */
-  'search-change': [query: string, select$: MultiselectInstance]
+  'search-change': [query: string, select$: MultiselectInstance];
 
   /**
    * Emitted when a new tag is being created by pressing Enter.
@@ -224,7 +224,7 @@ export interface MultiselectEmits<T = any> {
    * @deprecated since v2.3.0 - Use `@create` instead.
    */
 
-  'tag': [query: string, select$: MultiselectInstance]
+  'tag': [query: string, select$: MultiselectInstance];
 
   /**
    * Emitted when a new option is being created by pressing Enter.
@@ -235,7 +235,7 @@ export interface MultiselectEmits<T = any> {
    * @deprecated since v2.6.0 - Use `@create` instead.
    */
 
-  'option': [query: string, select$: MultiselectInstance]
+  'option': [query: string, select$: MultiselectInstance];
 
   /**
    * Emitted when a new tag or option is created using the search query.
@@ -244,7 +244,7 @@ export interface MultiselectEmits<T = any> {
    * @param select$ - The Multiselect component instance.
    */
 
-  'create': [query: string, select$: MultiselectInstance]
+  'create': [query: string, select$: MultiselectInstance];
 
   /**
    * Emitted when the selection is cleared via the clear button.
@@ -252,7 +252,7 @@ export interface MultiselectEmits<T = any> {
    * @param select$ - The Multiselect component instance.
    */
 
-  'clear': [select$: MultiselectInstance]
+  'clear': [select$: MultiselectInstance];
 
   /**
    * Emitted when the user pastes text into the search field.
@@ -260,7 +260,7 @@ export interface MultiselectEmits<T = any> {
    * @param event - The native paste event.
    * @param select$ - The Multiselect component instance.
    */
-  'paste': [event: ClipboardEvent, select$: MultiselectInstance]
+  'paste': [event: ClipboardEvent, select$: MultiselectInstance];
 
   /**
    * Emitted when a key is pressed down inside the search field.
@@ -268,7 +268,7 @@ export interface MultiselectEmits<T = any> {
    * @param event - The native keyboard event.
    * @param select$ - The Multiselect component instance.
    */
-  'keydown': [event: KeyboardEvent, select$: MultiselectInstance]
+  'keydown': [event: KeyboardEvent, select$: MultiselectInstance];
 
   /**
    * Emitted when a key is released inside the search field.
@@ -277,7 +277,7 @@ export interface MultiselectEmits<T = any> {
    * @param select$ - The Multiselect component instance.
    */
 
-  'keyup': [event: KeyboardEvent, select$: MultiselectInstance]
+  'keyup': [event: KeyboardEvent, select$: MultiselectInstance];
 
   /**
    * Emitted when the maximum number of selected options is reached
@@ -286,77 +286,77 @@ export interface MultiselectEmits<T = any> {
    * @param select$ - The Multiselect component instance.
    */
 
-  'max': [select$: MultiselectInstance]
+  'max': [select$: MultiselectInstance];
 
   /**
    * Emitted when the component is ready and mounted.
    *
    * @param select$ - The Multiselect component instance.
    */
-  'ready': [select$?: MultiselectInstance]
+  'ready': [select$?: MultiselectInstance];
   /**
    * Emitted when the model value changes.
    */
-  'update:modelValue': [value: T | T[]]
+  'update:modelValue': [value: T | T[]];
 }
 
 /**
  * Multiselect component class names used for styling and customization.
  */
 export interface MultiselectClasses {
-  container: string
-  containerDisabled: string
-  containerOpen: string
-  containerOpenTop: string
-  containerActive: string
-  wrapper: string
-  singleLabel: string
-  singleLabelText: string
-  multipleLabel: string
-  search: string
-  tags: string
-  tag: string
-  tagDisabled: string
-  tagWrapper: string
-  tagWrapperBreak: string
-  tagRemove: string
-  tagRemoveIcon: string
-  tagsSearchWrapper: string
-  tagsSearch: string
-  tagsSearchCopy: string
-  placeholder: string
-  caret: string
-  caretOpen: string
-  clear: string
-  clearIcon: string
-  spinner: string
-  infinite: string
-  infiniteSpinner: string
-  dropdown: string
-  dropdownTop: string
-  dropdownHidden: string
-  options: string
-  optionsTop: string
-  group: string
-  groupLabel: string
-  groupLabelPointable: string
-  groupLabelPointed: string
-  groupLabelSelected: string
-  groupLabelDisabled: string
-  groupLabelSelectedPointed: string
-  groupLabelSelectedDisabled: string
-  groupOptions: string
-  option: string
-  optionPointed: string
-  optionSelected: string
-  optionDisabled: string
-  optionSelectedPointed: string
-  optionSelectedDisabled: string
-  noOptions: string
-  noResults: string
-  fakeInput: string
-  assist: string
-  spacer: string
+  container: string;
+  containerDisabled: string;
+  containerOpen: string;
+  containerOpenTop: string;
+  containerActive: string;
+  wrapper: string;
+  singleLabel: string;
+  singleLabelText: string;
+  multipleLabel: string;
+  search: string;
+  tags: string;
+  tag: string;
+  tagDisabled: string;
+  tagWrapper: string;
+  tagWrapperBreak: string;
+  tagRemove: string;
+  tagRemoveIcon: string;
+  tagsSearchWrapper: string;
+  tagsSearch: string;
+  tagsSearchCopy: string;
+  placeholder: string;
+  caret: string;
+  caretOpen: string;
+  clear: string;
+  clearIcon: string;
+  spinner: string;
+  infinite: string;
+  infiniteSpinner: string;
+  dropdown: string;
+  dropdownTop: string;
+  dropdownHidden: string;
+  options: string;
+  optionsTop: string;
+  group: string;
+  groupLabel: string;
+  groupLabelPointable: string;
+  groupLabelPointed: string;
+  groupLabelSelected: string;
+  groupLabelDisabled: string;
+  groupLabelSelectedPointed: string;
+  groupLabelSelectedDisabled: string;
+  groupOptions: string;
+  option: string;
+  optionPointed: string;
+  optionSelected: string;
+  optionDisabled: string;
+  optionSelectedPointed: string;
+  optionSelectedDisabled: string;
+  noOptions: string;
+  noResults: string;
+  fakeInput: string;
+  assist: string;
+  spacer: string;
 }
 
 /**
@@ -371,28 +371,28 @@ export interface MultiselectAdvancedProps {
    * @example
    * allowAbsent: true
    */
-  allowAbsent?: boolean
+  allowAbsent?: boolean;
 
   /**
    * Whether a selected option can be deselected in single-select mode.
    *
    * @default true
    */
-  canDeselect?: boolean
+  canDeselect?: boolean;
 
   /**
    * Whether selected option(s) can be cleared using the clear button.
    *
    * @default true
    */
-  canClear?: boolean
+  canClear?: boolean;
 
   /**
    * Whether to clear the option list before loading new async options on search input.
    *
    * @default false
    */
-  clearOnSearch?: boolean
+  clearOnSearch?: boolean;
 
   /**
    * Whether to clear the option list after selecting an option.
@@ -400,28 +400,28 @@ export interface MultiselectAdvancedProps {
    *
    * @default true
    */
-  clearOnSelect?: boolean
+  clearOnSelect?: boolean;
 
   /**
    * Whether to close the option list after selecting an option.
    *
    * @default true
    */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean;
 
   /**
    * Whether to close the option list after deselecting an option.
    *
    * @default true
    */
-  closeOnDeselect?: boolean
+  closeOnDeselect?: boolean;
 
   /**
    * Whether the search query should be cleared when the input loses focus.
    *
    * @default true
    */
-  clearOnBlur?: boolean
+  clearOnBlur?: boolean;
 
   /**
    * Delay in milliseconds between the last typed character and the refresh of the async option list.
@@ -429,7 +429,7 @@ export interface MultiselectAdvancedProps {
    *
    * @default -1
    */
-  delay?: number
+  delay?: number;
 
   /**
    * Whether the results should be filtered by the search query.
@@ -438,7 +438,7 @@ export interface MultiselectAdvancedProps {
    *
    * @default true
    */
-  filterResults?: boolean
+  filterResults?: boolean;
 
   /**
    * Minimum number of characters required to trigger async loading.
@@ -447,7 +447,7 @@ export interface MultiselectAdvancedProps {
    *
    * @default 0
    */
-  minChars?: number
+  minChars?: number;
 
   /**
    * Whether async options should be resolved immediately on component mount.
@@ -456,14 +456,14 @@ export interface MultiselectAdvancedProps {
    *
    * @default true
    */
-  resolveOnLoad?: boolean
+  resolveOnLoad?: boolean;
 
   /**
    * Whether long tags should wrap onto new lines instead of being truncated.
    *
    * @default false
    */
-  breakTags?: boolean
+  breakTags?: boolean;
 
   /**
    * Whether new tags should be automatically appended to the option list when using `tags` mode.
@@ -472,7 +472,7 @@ export interface MultiselectAdvancedProps {
    *
    * @deprecated since v2.3.0 - use `appendNewOption` instead.
    */
-  appendNewTag?: boolean
+  appendNewTag?: boolean;
 
   /**
    * Whether new tags should be creatable based on the search query when using `tags` mode.
@@ -481,7 +481,7 @@ export interface MultiselectAdvancedProps {
    *
    * @deprecated since v2.3.0 - use `createOption` instead.
    */
-  createTag?: boolean
+  createTag?: boolean;
 
   /**
    *
@@ -494,14 +494,14 @@ export interface MultiselectAdvancedProps {
    *
    * @deprecated since v2.3.0 - use `addOptionOn` instead.
    */
-  addTagOn?: Array<'enter' | 'space' | 'tab' | ';' | ','>
+  addTagOn?: Array<'enter' | 'space' | 'tab' | ';' | ','>;
 
   /**
    * Whether new options should be automatically added to the list when `searchable` and `createOption` are enabled.
    *
    * @default true
    */
-  appendNewOption?: boolean
+  appendNewOption?: boolean;
 
   /**
    * Whether users can create new options via the search field.
@@ -510,14 +510,14 @@ export interface MultiselectAdvancedProps {
    *
    * @default false
    */
-  createOption?: boolean
+  createOption?: boolean;
 
   /**
    * Keys that trigger the creation of a new option when `createOption` is enabled.
    *
    * @default ['enter']
    */
-  addOptionOn?: Array<'enter' | 'space' | 'tab' | ';' | ','>
+  addOptionOn?: Array<'enter' | 'space' | 'tab' | ';' | ','>;
 
   /**
    * Callback for transforming the created option before it gets added to the option list.
@@ -538,7 +538,7 @@ export interface MultiselectAdvancedProps {
    *   }
    * }
    */
-  onCreate?: (option: any, select$: MultiselectInstance) => any | false
+  onCreate?: (option: any, select$: MultiselectInstance) => any | false;
 
   /**
    * Whether selected options should be hidden from the options list.
@@ -547,7 +547,7 @@ export interface MultiselectAdvancedProps {
    *
    * @default true
    */
-  hideSelected?: boolean
+  hideSelected?: boolean;
 
   /**
    * Whether the options list should be shown at all.
@@ -556,7 +556,7 @@ export interface MultiselectAdvancedProps {
    *
    * @default true
    */
-  showOptions?: boolean
+  showOptions?: boolean;
 
   /**
    * Whether to treat `value` as a complex object.
@@ -566,7 +566,7 @@ export interface MultiselectAdvancedProps {
    * @example
    * object: true // Value will be an array of objects: [{ value, label }]
    */
-  object?: boolean
+  object?: boolean;
 
   /**
    * Additional HTML attributes to pass to the native search `input` element.
@@ -578,14 +578,14 @@ export interface MultiselectAdvancedProps {
    *   'data-custom': 'value'
    * }
    */
-  attrs?: Record<string, any>
+  attrs?: Record<string, any>;
 
   /**
    * Whether to add hidden inputs for form support (native submit).
    *
    * @default false
    */
-  nativeSupport?: boolean
+  nativeSupport?: boolean;
 }
 
 export interface MultiselectProps {
@@ -595,7 +595,7 @@ export interface MultiselectProps {
    * @default 'single'
    * @example 'multiple'
    */
-  mode?: 'single' | 'multiple' | 'tags'
+  mode?: 'single' | 'multiple' | 'tags';
 
   /**
    * The list of selectable options.
@@ -609,7 +609,7 @@ export interface MultiselectProps {
   options?:
     | OptionItem[]
     | Record<string, any>
-    | ((query?: string, select$?: MultiselectInstance) => Promise<OptionItem[]>)
+    | ((query?: string, select$?: MultiselectInstance) => Promise<OptionItem[]>);
 
   /**
    * Whether the options should be grouped.
@@ -630,7 +630,7 @@ export interface MultiselectProps {
       ];
    * ```
    */
-  groups?: boolean
+  groups?: boolean;
 
   /**
    * Property name for group label.
@@ -638,7 +638,7 @@ export interface MultiselectProps {
    *
    * @default 'label'
    */
-  groupLabel?: string
+  groupLabel?: string;
 
   /**
    * Property name for group options.
@@ -646,7 +646,7 @@ export interface MultiselectProps {
    *
    * @default 'options'
    */
-  groupOptions?: string
+  groupOptions?: string;
 
   /**
    * Whether group headers can be selected.
@@ -654,21 +654,21 @@ export interface MultiselectProps {
    *
    * @default true
    */
-  groupSelect?: boolean
+  groupSelect?: boolean;
 
   /**
    * Hide groups that have no options.
    *
    * @default false
    */
-  groupHideEmpty?: boolean
+  groupHideEmpty?: boolean;
 
   /**
    * Use the native HTML5 `required` attribute.
    *
    * @default false
    */
-  required?: boolean
+  required?: boolean;
 
   /**
    * Enables infinite scroll loading.
@@ -677,35 +677,35 @@ export interface MultiselectProps {
    *
    * @default false
    */
-  infinite?: boolean
+  infinite?: boolean;
 
   /**
    * Whether to append the dropdown to <body>.
    *
    * @default false
    */
-  appendToBody?: boolean
+  appendToBody?: boolean;
 
   /**
    * Append dropdown to a custom element using query selector.
    *
    * @example '#my-container'
    */
-  appendTo?: string
+  appendTo?: string;
 
   /**
    * Close dropdown on parent scroll when `appendToBody` is true.
    *
    * @default false
    */
-  closeOnScroll?: boolean
+  closeOnScroll?: boolean;
 
   /**
    * Enable search input in the dropdown.
    *
    * @default false
    */
-  searchable?: boolean
+  searchable?: boolean;
 
   /**
    * Property used for the value in object-based options.
@@ -723,7 +723,7 @@ export interface MultiselectProps {
       ];
       ```
    */
-  valueProp?: string
+  valueProp?: string;
 
   /**
    * Property or list of properties to use for searching.
@@ -731,61 +731,61 @@ export interface MultiselectProps {
    * @example 'name'
    * @example ['name', 'email']
    */
-  trackBy?: string | string[]
+  trackBy?: string | string[];
 
   /**
    * Property used for displaying the label.
    *
    * @default 'label'
    */
-  label?: string
+  label?: string;
 
   /**
    * Property used to mark options as disabled.
    *
    * @default 'disabled'
    */
-  disabledProp?: string
+  disabledProp?: string;
 
   /**
    * Placeholder text before selection.
    *
    * @default null
    */
-  placeholder?: string | null
+  placeholder?: string | null;
 
   /**
    * Custom label renderer for multiple selected options.
    *
    * @example (value, select$) => `${value.length} selected`
    */
-  multipleLabel?: (value: OptionValue[], select$: MultiselectInstance) => string
+  multipleLabel?: (value: OptionValue[], select$: MultiselectInstance) => string;
 
   /**
    * Whether the component is disabled.
    *
    * @default false
    */
-  disabled?: boolean
+  disabled?: boolean;
 
   /**
    * `type` attribute for the search input.
    *
    * @default 'text'
    */
-  inputType?: string
+  inputType?: string;
 
   /**
    * `autocomplete` attribute for the search input.
    */
-  autocomplete?: string
+  autocomplete?: string;
 
   /**
    * Enables RTL support.
    *
    * @default false
    */
-  rtl?: boolean
+  rtl?: boolean;
 
   /**
    * Max number of selections allowed.
@@ -793,63 +793,63 @@ export interface MultiselectProps {
    *
    * @default -1 (no limit)
    */
-  max?: number
+  max?: number;
 
   /**
    * Max number of options displayed.
    *
    * @default -1 (no limit)
    */
-  limit?: number
+  limit?: number;
 
   /**
    * Whether a loading spinner should be shown.
    *
    * @default false
    */
-  loading?: boolean
+  loading?: boolean;
 
   /**
    * ID of the outer container.
    *
    * @default 'multiselect'
    */
-  id?: string
+  id?: string;
 
   /**
    * Show the dropdown caret icon.
    *
    * @default true
    */
-  caret?: boolean
+  caret?: boolean;
 
   /**
    * Multiselect locale key (e.g., 'en', 'fr').
    *
    * @default null
    */
-  locale?: string
+  locale?: string;
 
   /**
    * Text displayed when options list is empty.
    *
    * @default 'The list is empty'
    */
-  noOptionsText?: string | Record<string, string>
+  noOptionsText?: string | Record<string, string>;
 
   /**
    * Text displayed when no search results are found.
    *
    * @default 'No results found'
    */
-  noResultsText?: string | Record<string, string>
+  noResultsText?: string | Record<string, string>;
 
   /**
    * Position of the dropdown relative to the input.
    *
    * @default 'bottom'
    */
-  openDirection?: 'top' | 'bottom'
+  openDirection?: 'top' | 'bottom';
 
   /**
    * Whether to reverse the dropdown options.
@@ -858,47 +858,47 @@ export interface MultiselectProps {
    *
    * @default false
    */
-  reverse?: boolean
+  reverse?: boolean;
 
   /**
    * Regex pattern for validating input.
    *
    * @example /^[A-Z]/
    */
-  regex?: string | RegExp
+  regex?: string | RegExp;
 
   /**
    * Respect accents/diacritics in search.
    *
    * @default true
    */
-  strict?: boolean
+  strict?: boolean;
 
   /**
    * Match search term from the beginning of string.
    *
    * @default false
    */
-  searchStart?: boolean
+  searchStart?: boolean;
 
   /**
    * Override default search algorithm.
    */
-  searchFilter?: (option: OptionItem, query: string, select$: MultiselectInstance) => boolean
+  searchFilter?: (option: OptionItem, query: string, select$: MultiselectInstance) => boolean;
 
   /**
    * ARIA attributes for accessibility.
    *
    * @example { 'aria-label': 'Select fruit' }
    */
-  aria?: Record<string, string>
+  aria?: Record<string, string>;
 
   /**
    * Object to customize classes.
    *
    * Accepts partial override of all component parts.
    */
-  classes?: Partial<MultiselectClasses>
+  classes?: Partial<MultiselectClasses>;
 }
 </script>
 
@@ -908,61 +908,61 @@ const props = defineProps<
     /**
      * Default value for the multiselect.
      */
-    modelValue?: T | T[]
+    modelValue?: T | T[];
     /**
      * The label to display above the components
      */
-    formLabel?: string
+    formLabel?: string;
     /**
      * The default `id` for the input element.
      */
-    id?: string
+    id?: string;
     /**
      * Hint to display below the input.
      *
      * Can be used to provide additional information or instructions.
      */
-    hint?: string
+    hint?: string;
     /**
      * Any custom rule to pass to `vee-validate` for validation.
      */
-    rules?: any
+    rules?: any;
     /**
      * Whether the field should be validated as soon as the component is mounted.
      *
      */
-    validateOnMount?: boolean
+    validateOnMount?: boolean;
     /**
      * The name of the field. Used for validation.
      */
-    name?: string
+    name?: string;
   } & MultiselectProps
   & MultiselectAdvancedProps
->()
+>();
 
-const emits = defineEmits<MultiselectEmits<T>>()
+const emits = defineEmits<MultiselectEmits<T>>();
 
-defineSlots<MultiselectSlots>()
+defineSlots<MultiselectSlots>();
 
 const variants = {
   initial: { opacity: 0, y: -2 },
   animate: { opacity: 1, y: 0 },
-}
+};
 
-const multiselect = useTemplateRef<MultiselectInstance>('multiselect')
+const multiselect = useTemplateRef<MultiselectInstance>('multiselect');
 
 const forwarded = useForwardPropsEmits(
   reactiveOmit(props, ['modelValue', 'formLabel', 'hint', 'id', 'name']),
   emits,
-)
+);
 
-const inputId = props.id || useId()
+const inputId = props.id || useId();
 const { errorMessage, value } = useField(() => props.name || inputId, props.rules, {
   initialValue: props.modelValue,
   label: props.label,
   validateOnMount: props.validateOnMount,
   syncVModel: true,
-})
+});
 
 defineExpose({
   multiselect: multiselect.value,
@@ -976,9 +976,9 @@ defineExpose({
   clearSearch: multiselect.value?.clearSearch,
   refreshOptions: multiselect.value?.refreshOptions,
   setPointer: multiselect.value?.setPointer,
-})
+});
 
-const slots = useSlots()
+const slots = useSlots();
 </script>
 
 <template>
@@ -986,9 +986,13 @@ const slots = useSlots()
     <UiLabel
       v-if="formLabel"
       :for="inputId"
-      class="mb-2" :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
+      class="mb-2"
+      :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
     >
-      <span>{{ formLabel }} <span v-if="required" class="text-destructive">*</span></span>
+      <span>{{ formLabel }} <span
+        v-if="required"
+        class="text-destructive"
+      >*</span></span>
     </UiLabel>
     <Multiselect
       v-bind="{ ...$attrs, ...forwarded }"
@@ -1005,16 +1009,33 @@ const slots = useSlots()
         containerOpenTop: 'rounded-t-md',
       }"
     >
-      <template v-for="(_, slotName) in slots" #[slotName]="slotProps">
-        <slot :name="slotName" v-bind="slotProps ?? {}" />
+      <template
+        v-for="(_, slotName) in slots"
+        #[slotName]="slotProps"
+      >
+        <slot
+          :name="slotName"
+          v-bind="slotProps ?? {}"
+        />
       </template>
       <template #clear="{ clear }">
-        <button class="mr-2 flex items-center justify-center" @click="clear">
-          <Icon name="heroicons:x-mark" size="16" class="text-muted-foreground" />
+        <button
+          class="mr-2 flex items-center justify-center"
+          @click="clear"
+        >
+          <Icon
+            name="heroicons:x-mark"
+            size="16"
+            class="text-muted-foreground"
+          />
         </button>
       </template>
     </Multiselect>
-    <AnimatePresence as="div" multiple mode="wait">
+    <AnimatePresence
+      as="div"
+      multiple
+      mode="wait"
+    >
       <motion.p
         v-if="hint && !errorMessage"
         :variants

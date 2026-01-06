@@ -1,35 +1,35 @@
 <script lang="ts" setup>
-import type { DateFieldRootProps } from 'reka-ui'
-import { AnimatePresence, motion } from 'motion-v'
+import type { DateFieldRootProps } from 'reka-ui';
+import { AnimatePresence, motion } from 'motion-v';
 
 const props = defineProps<
   DateFieldRootProps & {
-    label?: string
-    labelHint?: string
-    hint?: string
-    modelValue?: string
-    name?: string
+    label?: string;
+    labelHint?: string;
+    hint?: string;
+    modelValue?: string;
+    name?: string;
 
-    rules?: any
-    validateOnMount?: boolean
-    separator?: string
-    separatorIcon?: string
+    rules?: any;
+    validateOnMount?: boolean;
+    separator?: string;
+    separatorIcon?: string;
   }
->()
+>();
 
 const variants = {
   initial: { opacity: 0, y: -2 },
   animate: { opacity: 1, y: 0 },
-}
+};
 
-const inputId = props.id || useId()
+const inputId = props.id || useId();
 
 const { errorMessage, value } = useField(() => props.name || inputId, props.rules, {
   initialValue: props.modelValue,
   label: props.label,
   validateOnMount: props.validateOnMount,
   syncVModel: true,
-})
+});
 </script>
 
 <template>
@@ -38,13 +38,28 @@ const { errorMessage, value } = useField(() => props.name || inputId, props.rule
       v-if="label"
       :for="inputId"
       :hint="labelHint"
-      class="mb-2" :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
+      class="mb-2"
+      :class="[disabled && 'text-muted-foreground', errorMessage && 'text-destructive']"
     >
-      <span>{{ label }} <span v-if="required" class="text-destructive">*</span></span>
+      <span>{{ label }} <span
+        v-if="required"
+        class="text-destructive"
+      >*</span></span>
     </UiLabel>
-    <UiDateField v-bind="{ ...$attrs, ...props }" v-model="value" />
-    <AnimatePresence multiple as="div" mode="wait">
-      <slot name="hint" :error-message="errorMessage" :value>
+    <UiDateField
+      v-bind="{ ...$attrs, ...props }"
+      v-model="value"
+    />
+    <AnimatePresence
+      multiple
+      as="div"
+      mode="wait"
+    >
+      <slot
+        name="hint"
+        :error-message="errorMessage"
+        :value
+      >
         <motion.p
           v-if="hint && !errorMessage"
           :variants
@@ -57,7 +72,11 @@ const { errorMessage, value } = useField(() => props.name || inputId, props.rule
           {{ hint }}
         </motion.p>
       </slot>
-      <slot name="errorMessage" :error-message="errorMessage" :value>
+      <slot
+        name="errorMessage"
+        :error-message="errorMessage"
+        :value
+      >
         <motion.p
           v-if="errorMessage"
           :variants

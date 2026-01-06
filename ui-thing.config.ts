@@ -8,4 +8,4 @@ export default {
   force: false,
   useDefaultFilename: true,
   packageManager: 'pnpm',
-}
+};

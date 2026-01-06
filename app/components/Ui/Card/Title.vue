@@ -1,25 +1,25 @@
 <script lang="ts" setup>
-import type { PrimitiveProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
-import { Primitive } from 'reka-ui'
+import type { PrimitiveProps } from 'reka-ui';
+import type { HTMLAttributes } from 'vue';
+import { Primitive } from 'reka-ui';
 
 const props = withDefaults(
   defineProps<
     PrimitiveProps & {
       /** Title to display in the card */
-      title?: string
+      title?: string;
       /** Custom class(es) to add to the element */
-      class?: HTMLAttributes['class']
+      class?: HTMLAttributes['class'];
     }
   >(),
   {
     as: 'h3',
   },
-)
+);
 
 const styles = tv({
   base: 'leading-none font-semibold tracking-tight',
-})
+});
 </script>
 
 <template>

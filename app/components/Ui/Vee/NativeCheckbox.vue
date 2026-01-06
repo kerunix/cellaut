@@ -1,13 +1,13 @@
 <script lang="ts">
-import type { VariantProps } from 'tailwind-variants'
-import type { HTMLAttributes } from 'vue'
-import { reactiveOmit } from '@vueuse/core'
-import { motion } from 'motion-v'
+import type { VariantProps } from 'tailwind-variants';
+import type { HTMLAttributes } from 'vue';
+import { reactiveOmit } from '@vueuse/core';
+import { motion } from 'motion-v';
 
 const variants = {
   initial: { opacity: 0, y: -2 },
   animate: { opacity: 1, y: 0 },
-}
+};
 export const nativeCheckboxStyles = tv({
   slots: {
     checkbox:
@@ -59,60 +59,60 @@ export const nativeCheckboxStyles = tv({
     color: 'blue',
     size: 'md',
   },
-})
+});
 
 export interface NativeCheckboxProps {
   /** Custom class(es) to add to the element */
-  class?: HTMLAttributes['class']
+  class?: HTMLAttributes['class'];
   /** Custom class(es) to add to the label element */
-  labelClass?: HTMLAttributes['class']
+  labelClass?: HTMLAttributes['class'];
   /** Custom class(es) to add to the description element */
-  descriptionClass?: HTMLAttributes['class']
+  descriptionClass?: HTMLAttributes['class'];
   /** Custom class(es) to add to the wrapper element */
-  wrapperClass?: HTMLAttributes['class']
+  wrapperClass?: HTMLAttributes['class'];
   /** The id of the checkbox input element */
-  id?: string
+  id?: string;
   /** The v-model binding for the checkbox */
-  modelValue?: any
+  modelValue?: any;
   /** The name of the checkbox input element */
-  name?: string
+  name?: string;
   /** The value of the checkbox input element */
-  value?: any
+  value?: any;
   /** Whether the checkbox is disabled */
-  disabled?: boolean
+  disabled?: boolean;
   /** Whether the checkbox is required */
-  required?: boolean
+  required?: boolean;
   /** Whether the checkbox is indeterminate */
-  indeterminate?: boolean
+  indeterminate?: boolean;
   /**
    * The color variant of the checkbox
    *
    * @default blue
    */
-  color?: VariantProps<typeof nativeCheckboxStyles>['color']
+  color?: VariantProps<typeof nativeCheckboxStyles>['color'];
   /**
    * The size variant of the checkbox
    *
    * @default md
    */
-  size?: VariantProps<typeof nativeCheckboxStyles>['size']
+  size?: VariantProps<typeof nativeCheckboxStyles>['size'];
   /** The label for the checkbox */
-  label?: string
+  label?: string;
   /** The description for the checkbox */
-  description?: string
+  description?: string;
   /** The validation rules for the checkbox */
-  rules?: any
+  rules?: any;
   /** Whether to validate the checkbox on mount */
-  validateOnMount?: boolean
+  validateOnMount?: boolean;
   /** The value to use when the checkbox is unchecked */
-  unCheckedValue?: any
+  unCheckedValue?: any;
 }
 </script>
 
 <script lang="ts" setup>
-defineOptions({ inheritAttrs: false })
-const props = withDefaults(defineProps<NativeCheckboxProps>(), {})
-const inputId = props.id || `checkbox-${useId()}`
+defineOptions({ inheritAttrs: false });
+const props = withDefaults(defineProps<NativeCheckboxProps>(), {});
+const inputId = props.id || `checkbox-${useId()}`;
 
 const forwarded = reactiveOmit(
   props,
@@ -129,10 +129,10 @@ const forwarded = reactiveOmit(
   'rules',
   'validateOnMount',
   'unCheckedValue',
-)
-const slots = useSlots()
-const hasLabel = computed(() => !!slots.label || !!props.label)
-const hasDescription = computed(() => !!slots.description || !!props.description)
+);
+const slots = useSlots();
+const hasLabel = computed(() => !!slots.label || !!props.label);
+const hasDescription = computed(() => !!slots.description || !!props.description);
 
 const { errorMessage, checked, handleChange } = useField(
   () => props.name || inputId,
@@ -146,7 +146,7 @@ const { errorMessage, checked, handleChange } = useField(
     checkedValue: props.value || true,
     uncheckedValue: props.unCheckedValue || false,
   },
-)
+);
 </script>
 
 <template>

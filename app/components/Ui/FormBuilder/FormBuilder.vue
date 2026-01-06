@@ -1,22 +1,22 @@
 <script lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { HTMLAttributes } from 'vue';
 
 export interface FormBuilder {
-  description?: string
-  hint?: string
-  disabled?: boolean
-  label?: string
-  name: string
-  placeholder?: string
-  required?: boolean
-  type?: string
-  value?: any
-  rules?: any
-  class?: HTMLAttributes['class']
-  slot?: string
-  wrapperClass?: HTMLAttributes['class']
-  renderIf?: () => boolean
-  options?: any[]
+  description?: string;
+  hint?: string;
+  disabled?: boolean;
+  label?: string;
+  name: string;
+  placeholder?: string;
+  required?: boolean;
+  type?: string;
+  value?: any;
+  rules?: any;
+  class?: HTMLAttributes['class'];
+  slot?: string;
+  wrapperClass?: HTMLAttributes['class'];
+  renderIf?: () => boolean;
+  options?: any[];
   variant:
     | 'Checkbox'
     | 'NativeCheckbox'
@@ -31,31 +31,34 @@ export interface FormBuilder {
     | 'PinInput'
     | 'TagsInput'
     | 'RadioGroup'
-    | 'VueformSlider'
-  [key: string]: any
+    | 'VueformSlider';
+  [key: string]: any;
 }
 export interface FormBuilderProps {
-  fields: FormBuilder[]
+  fields: FormBuilder[];
 }
 </script>
 
 <script lang="ts" setup>
-defineProps<FormBuilderProps>()
+defineProps<FormBuilderProps>();
 
 function omit(obj: FormBuilder, keys: Array<keyof FormBuilder>) {
   return Object.fromEntries(
     Object.entries(obj).filter(([key]) => !keys.includes(key as keyof FormBuilder)),
-  )
+  );
 }
 
 function removeFields(field: FormBuilder) {
-  return omit(field, ['wrapperClass', 'renderIf', 'variant', 'slot'])
+  return omit(field, ['wrapperClass', 'renderIf', 'variant', 'slot']);
 }
 </script>
 
 <template>
   <div>
-    <template v-for="(field, index) in fields" :key="index">
+    <template
+      v-for="(field, index) in fields"
+      :key="index"
+    >
       <template v-if="field.variant === 'Checkbox'">
         <slot
           v-if="field.renderIf ? field.renderIf() : true"
@@ -129,7 +132,10 @@ function removeFields(field: FormBuilder) {
           v-bind="field"
         >
           <div :class="field.wrapperClass">
-            <UiVeeFileInput :name="field.name" v-bind="removeFields(field)" />
+            <UiVeeFileInput
+              :name="field.name"
+              v-bind="removeFields(field)"
+            />
           </div>
         </slot>
       </template>
@@ -152,7 +158,10 @@ function removeFields(field: FormBuilder) {
         >
           <div :class="field.wrapperClass">
             <UiVeeSelect v-bind="removeFields(field)">
-              <template v-for="(option, optIndex) in field.options" :key="optIndex">
+              <template
+                v-for="(option, optIndex) in field.options"
+                :key="optIndex"
+              >
                 <option v-bind="option">
                   {{ option.label }}
                 </option>
@@ -168,10 +177,19 @@ function removeFields(field: FormBuilder) {
           v-bind="field"
         >
           <div :class="field.wrapperClass">
-            <UiVeeRadioGroup :name="field.name" v-bind="removeFields(field)">
-              <template v-for="(option, optIndex) in field.options" :key="optIndex">
+            <UiVeeRadioGroup
+              :name="field.name"
+              v-bind="removeFields(field)"
+            >
+              <template
+                v-for="(option, optIndex) in field.options"
+                :key="optIndex"
+              >
                 <div class="mb-2 flex items-center gap-3">
-                  <UiRadioGroupItem :id="option.value" :value="option.value" />
+                  <UiRadioGroupItem
+                    :id="option.value"
+                    :value="option.value"
+                  />
                   <UiLabel :for="option.value">
                     {{ option.label }}
                   </UiLabel>

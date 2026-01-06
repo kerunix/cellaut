@@ -1,12 +1,15 @@
 <script lang="ts" setup>
-import type { TooltipPortalProps } from 'reka-ui'
-import { TooltipPortal } from 'reka-ui'
+import type { TooltipPortalProps } from 'reka-ui';
+import { TooltipPortal } from 'reka-ui';
 
-const props = defineProps<TooltipPortalProps>()
+const props = defineProps<TooltipPortalProps>();
 </script>
 
 <template>
-  <TooltipPortal data-slot="tooltip-portal" v-bind="props">
+  <TooltipPortal
+    data-slot="tooltip-portal"
+    v-bind="props"
+  >
     <slot />
   </TooltipPortal>
 </template>

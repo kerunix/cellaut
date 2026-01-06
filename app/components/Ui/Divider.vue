@@ -1,35 +1,35 @@
 <script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
-import { Primitive, Separator } from 'reka-ui'
+import type { HTMLAttributes } from 'vue';
+import { Primitive, Separator } from 'reka-ui';
 
 const props = defineProps<{
   /**
    * Custom class for the divider
    */
-  class?: HTMLAttributes['class']
+  class?: HTMLAttributes['class'];
   /**
    * The type of the divider
    * @default "solid"
    */
-  type?: VariantProps<typeof style>['type']
+  type?: VariantProps<typeof style>['type'];
   /**
    * The orientation of the divider
    * @default "horizontal"
    */
-  orientation?: VariantProps<typeof style>['orientation']
+  orientation?: VariantProps<typeof style>['orientation'];
   /**
    * The icon to display in the divider
    */
-  icon?: string
+  icon?: string;
   /**
    * The label to display in the divider
    */
-  label?: string
+  label?: string;
   /**
    * The avatar to display in the divider
    */
-  avatar?: string
-}>()
+  avatar?: string;
+}>();
 
 const style = tv({
   slots: {
@@ -68,31 +68,50 @@ const style = tv({
     orientation: 'horizontal',
     type: 'solid',
   },
-})
+});
 
-const { base, border, container, icon: iconClass, label: labelClass } = style()
+const { base, border, container, icon: iconClass, label: labelClass } = style();
 </script>
 
 <template>
-  <Primitive as="div" :class="base({ orientation, type, class: props.class })">
-    <Separator :orientation="orientation" :class="border({ orientation, type })" />
+  <Primitive
+    as="div"
+    :class="base({ orientation, type, class: props.class })"
+  >
+    <Separator
+      :orientation="orientation"
+      :class="border({ orientation, type })"
+    />
     <template v-if="label || icon || avatar || $slots.default">
       <div :class="container({ orientation, type })">
         <slot>
           <slot name="label">
-            <span v-if="label" :class="labelClass({ orientation, type })">
+            <span
+              v-if="label"
+              :class="labelClass({ orientation, type })"
+            >
               {{ label }}
             </span>
           </slot>
           <slot name="icon">
-            <Icon v-if="icon" :name="icon" :class="iconClass({ orientation, type })" />
+            <Icon
+              v-if="icon"
+              :name="icon"
+              :class="iconClass({ orientation, type })"
+            />
           </slot>
           <slot name="avatar">
-            <UiAvatar v-if="avatar" :src="avatar" />
+            <UiAvatar
+              v-if="avatar"
+              :src="avatar"
+            />
           </slot>
         </slot>
       </div>
     </template>
-    <Separator :orientation="orientation" :class="border({ orientation, type })" />
+    <Separator
+      :orientation="orientation"
+      :class="border({ orientation, type })"
+    />
   </Primitive>
 </template>

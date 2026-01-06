@@ -1,37 +1,37 @@
 <script lang="ts" setup>
-import { AnimatePresence, motion } from 'motion-v'
+import { AnimatePresence, motion } from 'motion-v';
 
 interface Option {
-  label: string
-  value: string | number
+  label: string;
+  value: string | number;
 }
 
 const props = defineProps<{
-  label?: string
-  hint?: string
-  modelValue?: string | number
-  name?: string
-  id?: string
-  rules?: any
-  validateOnMount?: boolean
-  required?: boolean
-  placeholder?: string
-  options?: Option[]
-}>()
+  label?: string;
+  hint?: string;
+  modelValue?: string | number;
+  name?: string;
+  id?: string;
+  rules?: any;
+  validateOnMount?: boolean;
+  required?: boolean;
+  placeholder?: string;
+  options?: Option[];
+}>();
 
 const variants = {
   initial: { opacity: 0, y: -2 },
   animate: { opacity: 1, y: 0 },
-}
+};
 
-const inputId = props.id || useId()
+const inputId = props.id || useId();
 
 const { errorMessage, value, handleBlur, setValue } = useField(() => props.name || inputId, props.rules, {
   initialValue: props.modelValue,
   label: props.label,
   validateOnMount: props.validateOnMount,
   syncVModel: true,
-})
+});
 
 // Convert value to string for the select component
 const stringValue = computed({
@@ -39,23 +39,35 @@ const stringValue = computed({
   set: (newValue: string) => {
     // Try to convert back to number if the original was a number
     if (props.options) {
-      const option = props.options.find(opt => opt.value.toString() === newValue)
+      const option = props.options.find(opt => opt.value.toString() === newValue);
       if (option) {
-        setValue(option.value)
-        return
+        setValue(option.value);
+        return;
       }
     }
-    setValue(newValue)
+    setValue(newValue);
   },
-})
+});
 </script>
 
 <template>
   <div class="w-full">
-    <UiLabel v-if="label" :for="inputId" class="mb-2" :class="[errorMessage && 'text-destructive']">
-      <span>{{ label }} <span v-if="required" class="text-destructive">*</span></span>
+    <UiLabel
+      v-if="label"
+      :for="inputId"
+      class="mb-2"
+      :class="[errorMessage && 'text-destructive']"
+    >
+      <span>{{ label }} <span
+        v-if="required"
+        class="text-destructive"
+      >*</span></span>
     </UiLabel>
-    <slot name="hint" :error-message="errorMessage" :value>
+    <slot
+      name="hint"
+      :error-message="errorMessage"
+      :value
+    >
       <motion.p
         v-if="hint && !errorMessage"
         :variants
@@ -68,7 +80,11 @@ const stringValue = computed({
         {{ hint }}
       </motion.p>
     </slot>
-    <UiSelect v-model="stringValue" :name="name" @blur="handleBlur">
+    <UiSelect
+      v-model="stringValue"
+      :name="name"
+      @blur="handleBlur"
+    >
       <UiSelectTrigger
         :id="inputId"
         :aria-invalid="!!errorMessage"
@@ -90,8 +106,16 @@ const stringValue = computed({
       </UiSelectContent>
     </UiSelect>
 
-    <AnimatePresence multiple as="div" mode="wait">
-      <slot name="errorMessage" :error-message="errorMessage" :value>
+    <AnimatePresence
+      multiple
+      as="div"
+      mode="wait"
+    >
+      <slot
+        name="errorMessage"
+        :error-message="errorMessage"
+        :value
+      >
         <motion.p
           v-if="errorMessage"
           :variants

@@ -1,72 +1,72 @@
 <script lang="ts">
-import type { HTMLAttributes, TextareaHTMLAttributes } from 'vue'
+import type { HTMLAttributes, TextareaHTMLAttributes } from 'vue';
 
 export interface TextareaProps {
   /** Additional classes to add to the textarea */
-  class?: HTMLAttributes['class']
+  class?: HTMLAttributes['class'];
   /** The name of the textarea */
-  name?: TextareaHTMLAttributes['name']
+  name?: TextareaHTMLAttributes['name'];
   /** The id of the textarea */
-  id?: TextareaHTMLAttributes['id']
+  id?: TextareaHTMLAttributes['id'];
   /** The placeholder of the textarea */
-  placeholder?: TextareaHTMLAttributes['placeholder']
+  placeholder?: TextareaHTMLAttributes['placeholder'];
   /** Whether the textarea is required */
-  required?: boolean
+  required?: boolean;
   /** Whether the textarea is disabled */
-  disabled?: boolean
+  disabled?: boolean;
   /** The number of rows to display */
-  rows?: number
+  rows?: number;
   /** The value of the textarea */
-  modelValue?: string
+  modelValue?: string;
   /** The maximum number of characters allowed */
-  maxlength?: number
+  maxlength?: number;
   /** The `RegExp` pattern of the textarea */
-  pattern?: string
+  pattern?: string;
   /** Whether the textarea should be focused when mounted. */
-  autofocus?: boolean
+  autofocus?: boolean;
 }
 </script>
 
 <script lang="ts" setup>
 const props = withDefaults(defineProps<TextareaProps>(), {
   modelValue: '',
-})
+});
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
-}>()
+  'update:modelValue': [value: string];
+}>();
 
-const textarea = useTemplateRef('textarea')
+const textarea = useTemplateRef('textarea');
 
 function handleInput(event: Event) {
-  const target = event.target as HTMLTextAreaElement
-  let value = target.value
+  const target = event.target as HTMLTextAreaElement;
+  let value = target.value;
 
   /* Validate input with pattern */
   if (props.pattern) {
-    const regex = new RegExp(props.pattern)
+    const regex = new RegExp(props.pattern);
     value = Array.from(value)
       .filter(char => regex.test(char))
-      .join('')
+      .join('');
   }
 
   /* Handle maxlength */
   if (props.maxlength) {
-    value = value.slice(0, props.maxlength)
+    value = value.slice(0, props.maxlength);
   }
 
-  target.value = value
-  emit('update:modelValue', value)
+  target.value = value;
+  emit('update:modelValue', value);
 }
 
 const styles = tv({
   base: 'flex field-sizing-content min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:ring-destructive/40',
-})
+});
 
 onMounted(() => {
   if (props.autofocus)
-    textarea.value?.focus()
-})
+    textarea.value?.focus();
+});
 </script>
 
 <template>

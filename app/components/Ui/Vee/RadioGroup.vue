@@ -1,32 +1,32 @@
 <script lang="ts" setup>
-import type { RadioGroupRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
-import { AnimatePresence, motion } from 'motion-v'
-import { useForwardProps } from 'reka-ui'
+import type { RadioGroupRootProps } from 'reka-ui';
+import type { HTMLAttributes } from 'vue';
+import { AnimatePresence, motion } from 'motion-v';
+import { useForwardProps } from 'reka-ui';
 
-defineOptions({ inheritAttrs: false })
+defineOptions({ inheritAttrs: false });
 
 const props = defineProps<
   RadioGroupRootProps & {
-    label?: string
-    hint?: string
-    id?: string
-    rules?: any
-    validateOnMount?: boolean
-    class?: HTMLAttributes['class']
-    name: string
+    label?: string;
+    hint?: string;
+    id?: string;
+    rules?: any;
+    validateOnMount?: boolean;
+    class?: HTMLAttributes['class'];
+    name: string;
   }
->()
+>();
 
 const variants = {
   initial: { opacity: 0, y: -2 },
   animate: { opacity: 1, y: 0 },
-}
+};
 
-const forwarded = useForwardProps(props)
+const forwarded = useForwardProps(props);
 const styles = tv({
   base: 'flex flex-col',
-})
+});
 
 const { errorMessage, value } = useField(() => props.name, props.rules, {
   initialValue: props.modelValue,
@@ -34,21 +34,43 @@ const { errorMessage, value } = useField(() => props.name, props.rules, {
   validateOnMount: props.validateOnMount,
   type: 'radio',
   syncVModel: true,
-})
+});
 </script>
 
 <template>
   <div :class="styles({ class: props.class })">
-    <slot name="label" :error-message="errorMessage" :value="value">
-      <UiLabel v-if="label" class="mb-5 leading-none" :class="[errorMessage && 'text-destructive']">
-        <span>{{ label }} <span v-if="required" class="text-destructive">*</span></span>
+    <slot
+      name="label"
+      :error-message="errorMessage"
+      :value="value"
+    >
+      <UiLabel
+        v-if="label"
+        class="mb-5 leading-none"
+        :class="[errorMessage && 'text-destructive']"
+      >
+        <span>{{ label }} <span
+          v-if="required"
+          class="text-destructive"
+        >*</span></span>
       </UiLabel>
     </slot>
-    <UiRadioGroup v-bind="{ ...forwarded, ...$attrs }" v-model="value">
+    <UiRadioGroup
+      v-bind="{ ...forwarded, ...$attrs }"
+      v-model="value"
+    >
       <slot />
     </UiRadioGroup>
-    <AnimatePresence multiple as="div" mode="wait">
-      <slot name="hint" :error-message="errorMessage" :value>
+    <AnimatePresence
+      multiple
+      as="div"
+      mode="wait"
+    >
+      <slot
+        name="hint"
+        :error-message="errorMessage"
+        :value
+      >
         <motion.p
           v-if="hint && !errorMessage"
           :variants
@@ -61,7 +83,11 @@ const { errorMessage, value } = useField(() => props.name, props.rules, {
           {{ hint }}
         </motion.p>
       </slot>
-      <slot name="errorMessage" :error-message="errorMessage" :value>
+      <slot
+        name="errorMessage"
+        :error-message="errorMessage"
+        :value
+      >
         <motion.p
           v-if="errorMessage"
           :variants

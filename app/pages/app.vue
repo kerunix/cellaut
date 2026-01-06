@@ -126,7 +126,8 @@ function handleAutomatonSubmit(automaton: Automaton) {
     <h1 class="text-4xl text-foreground text-center py-8 font-semibold sr-only">
       Cellaut
     </h1>
-    <div class="flex items-center justify-end">
+    <div class="flex items-center justify-between">
+      <p>Click on the canvas to paint cells, use the controls to change your brush, grid size or speed, then run the simulation !</p>
       <AutomatonForm @submit="handleAutomatonSubmit" />
     </div>
     <div class="w-full flex gap-3.5">

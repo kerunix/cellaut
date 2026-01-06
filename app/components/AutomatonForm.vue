@@ -174,7 +174,12 @@ const stateOptions = computed(() =>
           Settings
         </UiSheetTitle>
         <UiSheetDescription>
-          Configure your own automaton
+          Configure your own automaton (read the <NuxtLink
+            class="underline"
+            to="/tutorial"
+          >
+            tutorial
+          </NuxtLink> to learn more)
         </UiSheetDescription>
       </UiSheetHeader>
       <form

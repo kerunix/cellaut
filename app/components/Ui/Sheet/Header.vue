@@ -1,0 +1,31 @@
+<script lang="ts" setup>
+import type { PrimitiveProps } from 'reka-ui';
+import type { HTMLAttributes } from 'vue';
+import { Primitive } from 'reka-ui';
+
+const props = withDefaults(
+  defineProps<
+    PrimitiveProps & {
+      /** Custom class(es) to add to parent element */
+      class?: HTMLAttributes['class'];
+    }
+  >(),
+  {
+    as: 'div',
+  },
+);
+const forwarded = reactiveOmit(props, 'class');
+const styles = tv({
+  base: 'flex flex-col gap-1.5 p-4',
+});
+</script>
+
+<template>
+  <Primitive
+    data-slot="sheet-header"
+    :class="styles({ class: props.class })"
+    v-bind="forwarded"
+  >
+    <slot />
+  </Primitive>
+</template>

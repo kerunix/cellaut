@@ -17,17 +17,17 @@ export function useCanvasRenderer(
 ) {
   const canvas = useTemplateRef<HTMLCanvasElement>('canvas');
   const cellSize = ref(canvasSize / boardSize.value);
-  const gridColor = ref('#FF5050');
+  const gridColor = ref('#404040');
   const showGrid = ref(false);
 
   let ctx: CanvasRenderingContext2D | null = null;
 
   watch(currentBoard, () => {
     cellSize.value = canvasSize / boardSize.value;
-    render('watch current board');
+    render();
   });
 
-  watch([showGrid, gridColor], () => render('watch showGrid/gridColor'));
+  watch([showGrid, gridColor], () => render());
 
   function initialize() {
     if (!canvas.value) {

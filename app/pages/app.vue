@@ -97,19 +97,19 @@ const {
   handlePause,
 } = useControls(() => {
   renderNextBoard();
-  render('useControl');
+  render();
 });
 
 onMounted(() => {
   initialize();
-  render('mounted');
+  render();
 });
 
 function onCleanupBoard() {
   cleanupBoard();
   pause();
   reset();
-  render('cleanup');
+  render();
 }
 
 function onBoardClick(event: PointerEvent) {
@@ -122,15 +122,13 @@ function handleAutomatonSubmit(automaton: Automaton) {
 </script>
 
 <template>
-  <div class="px-11 w-full flex flex-col gap-6">
-    <h1 class="text-4xl text-foreground text-center py-8">
+  <div class="px-11 py-12 w-full flex flex-col gap-6">
+    <h1 class="text-4xl text-foreground text-center py-8 font-semibold sr-only">
       Cellaut
     </h1>
-    <p>
-      A cellular automaton engine. Use the form under the canvas to generate
-      rules for any cellular automaton, then paint on the canvas, and run the
-      simulation.
-    </p>
+    <div class="flex items-center justify-end">
+      <AutomatonForm @submit="handleAutomatonSubmit" />
+    </div>
     <div class="w-full flex gap-3.5">
       <canvas
         ref="canvas"
@@ -269,6 +267,5 @@ function handleAutomatonSubmit(automaton: Automaton) {
         </UiCardFooter>
       </UiCard>
     </div>
-    <AutomatonForm @submit="handleAutomatonSubmit" />
   </div>
 </template>

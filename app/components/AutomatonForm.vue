@@ -162,117 +162,132 @@ const stateOptions = computed(() =>
 </script>
 
 <template>
-  <form
-    class="space-y-6 py-12"
-    @submit="submit"
-  >
-    <h2 class="text-3xl font-bold my-4">
-      Create you own
-    </h2>
-    <fieldset
-      :disabled="isSubmitting"
-      class="space-y-6"
-    >
-      <UiVeeInput
-        name="automatonName"
-        label="Automaton Name"
-        placeholder="My Cool Automaton"
-        required
-      />
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <UiCard
-          v-for="(state, index) in states"
-          :key="state.id"
-          class="relative"
-        >
-          <UiCardHeader>
-            <div class="flex items-center justify-between">
-              <UiCardTitle>State {{ index }}</UiCardTitle>
-              <UiButton
-                v-if="states.length > 2"
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                class="text-destructive hover:text-destructive hover:bg-destructive/10"
-                @click="removeState(index)"
-              >
-                <Icon
-                  name="lucide:x"
-                  class="size-4"
-                />
-              </UiButton>
-            </div>
-          </UiCardHeader>
-
-          <UiCardContent class="gap-4 grid grid-cols-12">
-            <div class="col-span-6">
-              <UiVeeInput
-                :name="`state${index}Name`"
-                label="Name"
-                :placeholder="index === 0 ? 'Dead' : index === 1 ? 'Alive' : `State ${index}`"
-                required
-              />
-            </div>
-            <div class="col-span-4">
-              <UiVeeInput
-                :name="`state${index}Color`"
-                label="Color"
-                type="color"
-                required
-                class="p-0 w-9"
-              />
-            </div>
-            <div class="col-span-8">
-              <UiVeeSelect
-                :name="`state${index}Default`"
-                label="Default Transition"
-                hint="What state does this become if there is no transition to apply ?"
-                placeholder="Select a state"
-                :options="stateOptions"
-                required
-                class="w-62.5"
-              />
-            </div>
-
-            <div class="col-span-8">
-              <UiVeeTextarea
-                :name="`state${index}Transitions`"
-                label="Transition Patterns"
-                hint="One per line: pattern:nextState (e.g., '3:1'). Use * as wildcard."
-                placeholder="3:1&#10;23:1&#10;*2*:0"
-                :rows="4"
-              />
-            </div>
-          </UiCardContent>
-        </UiCard>
-
-        <button
-          type="button"
-          class="border-2 border-dashed border-muted-foreground/25 rounded-lg hover:border-muted-foreground/50 hover:bg-muted/50 transition-colors flex items-center justify-center min-h-50"
-          @click="addState"
-        >
-          <div class="text-center">
-            <Icon
-              name="lucide:plus"
-              class="size-8 mx-auto mb-2 text-muted-foreground"
-            />
-            <p class="text-sm font-medium text-muted-foreground">
-              Add State
-            </p>
-          </div>
-        </button>
-      </div>
-
-      <UiButton
-        type="submit"
-        class="w-full"
-        :disabled="isSubmitting"
-        variant="outline"
-      >
-        <span v-if="!isSubmitting">Generate Automaton</span>
-        <span v-else>Generating...</span>
+  <UiSheet>
+    <UiSheetTrigger as-child>
+      <UiButton variant="outline">
+        Edit automaton settings
       </UiButton>
-    </fieldset>
-  </form>
+    </UiSheetTrigger>
+    <UiSheetContent side="right">
+      <UiSheetHeader>
+        <UiSheetTitle>
+          Settings
+        </UiSheetTitle>
+        <UiSheetDescription>
+          Configure your own automaton
+        </UiSheetDescription>
+      </UiSheetHeader>
+      <form
+        class="space-y-6 px-4 overflow-scroll"
+        @submit="submit"
+      >
+        <fieldset
+          :disabled="isSubmitting"
+          class="space-y-6"
+        >
+          <UiVeeInput
+            name="automatonName"
+            label="Automaton Name"
+            placeholder="My Cool Automaton"
+            required
+          />
+          <div class="grid grid-cols-1 gap-4">
+            <UiCard
+              v-for="(state, index) in states"
+              :key="state.id"
+              class="relative"
+            >
+              <UiCardHeader>
+                <div class="flex items-center justify-between">
+                  <UiCardTitle>State {{ index }}</UiCardTitle>
+                  <UiButton
+                    v-if="states.length > 2"
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    class="text-destructive hover:text-destructive hover:bg-destructive/10"
+                    @click="removeState(index)"
+                  >
+                    <Icon
+                      name="lucide:x"
+                      class="size-4"
+                    />
+                  </UiButton>
+                </div>
+              </UiCardHeader>
+
+              <UiCardContent class="gap-4 grid grid-cols-12">
+                <div class="col-span-6">
+                  <UiVeeInput
+                    :name="`state${index}Name`"
+                    label="Name"
+                    :placeholder="index === 0 ? 'Dead' : index === 1 ? 'Alive' : `State ${index}`"
+                    required
+                  />
+                </div>
+                <div class="col-span-4">
+                  <UiVeeInput
+                    :name="`state${index}Color`"
+                    label="Color"
+                    type="color"
+                    required
+                    class="p-0 w-9"
+                  />
+                </div>
+                <div class="col-span-8">
+                  <UiVeeSelect
+                    :name="`state${index}Default`"
+                    label="Default Transition"
+                    hint="What state does this become if there is no transition to apply ?"
+                    placeholder="Select a state"
+                    :options="stateOptions"
+                    required
+                    class="w-62.5"
+                  />
+                </div>
+
+                <div class="col-span-8">
+                  <UiVeeTextarea
+                    :name="`state${index}Transitions`"
+                    label="Transition Patterns"
+                    hint="One per line: pattern:nextState (e.g., '3:1'). Use * as wildcard."
+                    placeholder="3:1&#10;23:1&#10;*2*:0"
+                    :rows="4"
+                  />
+                </div>
+              </UiCardContent>
+            </UiCard>
+
+            <button
+              type="button"
+              class="border-2 border-dashed border-muted-foreground/25 rounded-lg hover:border-muted-foreground/50 hover:bg-muted/50 transition-colors flex items-center justify-center min-h-50"
+              @click="addState"
+            >
+              <div class="text-center">
+                <Icon
+                  name="lucide:plus"
+                  class="size-8 mx-auto mb-2 text-muted-foreground"
+                />
+                <p class="text-sm font-medium text-muted-foreground">
+                  Add State
+                </p>
+              </div>
+            </button>
+          </div>
+
+          <UiSheetClose as-child>
+            <UiButton
+              type="submit"
+              class="w-full"
+              :disabled="isSubmitting"
+              variant="outline"
+            >
+              <span v-if="!isSubmitting">Generate Automaton</span>
+              <span v-else>Generating...</span>
+            </UiButton>
+          </UiSheetClose>
+        </fieldset>
+      </form>
+    </UiSheetContent>
+  </UiSheet>
 </template>

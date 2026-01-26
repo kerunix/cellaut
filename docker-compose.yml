@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  cellaut:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: cellaut
+    ports:
+      - "3000:80"
+    environment:
+      - PORT=80
+      - HOST=0.0.0.0
+      - NODE_ENV=production
+    restart: unless-stopped
+    # Uncomment if you need to mount volumes for development
+    # volumes:
+    #   - ./.output:/app
+    networks:
+      - cellaut-network
+
+networks:
+  cellaut-network:
+    driver: bridge

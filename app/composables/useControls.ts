@@ -3,7 +3,7 @@ export function useControls(renderNextBoard: () => void) {
   const interval = computed(() => speedSlider.value[0] || 600);
   const currentBrush = ref<number>(1);
 
-  const { pause, resume, isActive: isAutoPlaying, reset } = useInterval(interval, {
+  const { pause, resume, isActive: isAutoPlaying, reset, counter: innerCounter } = useInterval(interval, {
     controls: true,
     immediate: false,
     callback: renderNextBoard,
@@ -11,6 +11,8 @@ export function useControls(renderNextBoard: () => void) {
 
   function handleNextClick() {
     renderNextBoard();
+    resume();
+    pause();
   }
 
   function handleAutoPlay() {
@@ -20,6 +22,11 @@ export function useControls(renderNextBoard: () => void) {
   function handlePause() {
     pause();
   }
+
+  const counter = computed({
+    get: () => innerCounter,
+    set: () => innerCounter.value = innerCounter.value++,
+  });
 
   return {
     speedSlider,
@@ -32,5 +39,6 @@ export function useControls(renderNextBoard: () => void) {
     handleNextClick,
     handleAutoPlay,
     handlePause,
+    counter,
   };
 }

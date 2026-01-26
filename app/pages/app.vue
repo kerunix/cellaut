@@ -95,6 +95,7 @@ const {
   handleNextClick,
   handleAutoPlay,
   handlePause,
+  counter,
 } = useControls(() => {
   renderNextBoard();
   render();
@@ -164,7 +165,10 @@ function handleAutomatonSubmit(automaton: Automaton) {
                 </UiRadioGroup>
               </fieldset>
               <div class="space-y-4">
-                <UiLabel>Simulation interval (in milliseconds)</UiLabel>
+                <div class="flex items-center justify-between gap-2">
+                  <UiLabel>Simulation interval (in milliseconds)</UiLabel>
+                  <output class="text-sm font-medium tabular-nums">{{ speedSlider[0] }}</output>
+                </div>
                 <UiSlider
                   v-model="speedSlider"
                   :min="50"
@@ -218,6 +222,7 @@ function handleAutomatonSubmit(automaton: Automaton) {
         </UiCardContent>
         <UiDivider class="py-2.5" />
         <UiCardFooter class="flex flex-col gap-2">
+          <p>Running for {{ counter }} generations</p>
           <UiButton
             v-if="!isAutoPlaying"
             variant="outline"
